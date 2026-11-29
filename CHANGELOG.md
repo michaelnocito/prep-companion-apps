@@ -6,6 +6,25 @@ restructures or breaking changes.
 
 ---
 
+## v1.15.0 — November 28, 2026
+
+**The Tableau sprint, rebuilt in candy design N.**
+
+- Home with the story card, one screen per task, color palette, saved
+  progress, stats and My data.
+- Shelf builder: tap a field, then a shelf. Swapped shelves draw horizontal
+  bars, headers sort alphabetically by default, filters keep more than one
+  value, and each table has a `leads (Count)` field.
+- Blue and green are taught as discrete and continuous. Other lesson text is
+  corrected from the content audit.
+- The calculated field (Lesson 9) is graded on the label each lead gets,
+  including hidden leads at 999, 1000 and 1001.
+- **Three ways to answer** on that lesson: Blocks, Fill and Type, sharing the
+  default with Excel and SQL (`candy.answer.v1`).
+- "Northwind" is now "Larkfield".
+
+---
+
 ## v1.14.0 — November 28, 2026
 
 **Three ways to answer in the Excel sprint.** The 7 formula lessons (4–8, 11,

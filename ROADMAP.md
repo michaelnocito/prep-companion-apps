@@ -68,7 +68,7 @@ Planned order (matching the prep-kit learning order):
 >   why it matters on the job") is the same instinct applied to the kits — the sprint's
 >   third card is where that lands here. Keep the two designs consistent.
 >
->   Status: **SQL shipped in v1.5.0 and Excel in v1.11.0 (Nov 27, 2026) using candy design N. Tableau next.** One junk note in the same batch ("Shsk") was
+>   Status: **SQL shipped in v1.5.0 and Excel in v1.11.0 (Nov 27, 2026) and Tableau in v1.15.0 (Nov 28, 2026) using candy design N. AS-1 is done.** One junk note in the same batch ("Shsk") was
 >   dismissed as an accidental capture.
 
 
@@ -130,7 +130,6 @@ Planned order (matching the prep-kit learning order):
   COALESCE, a checkpoint that mixes 3 skills (audit v01, section 5)
 - Hub page in candy design N
 - Home at 390x664: since v1.12.0 the open color strip (plus the first-visit color tip) pushes the hero card 9–65px under the dock on short phones, in Excel and SQL. Fix: tighter strip, or close it on Home once a color is picked
-- Answer modes for Tableau calculated fields (Excel shipped in v1.14.0, SQL in v1.13.0)
 
 - Stats Analyst Sprint
 - Shared progress across sprints (e.g. "Part 1 complete" badge visible

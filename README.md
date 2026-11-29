@@ -19,7 +19,7 @@ A family of free, browser-based games for people starting out in data analytics.
 
 - Open a sprint in any browser
 - Read the one task on screen — one screen, one task, zero clutter
-- Type a real formula, run a real SQL query (queries actually run, against an in-browser SQLite database powered by [sql.js](https://sql.js.org/)), or drag fields onto Tableau-style shelves to build a real chart
+- Type a real formula, run a real SQL query (queries actually run, against an in-browser SQLite database powered by [sql.js](https://sql.js.org/)), or place fields on Tableau-style shelves to build a real chart
 - Get instant feedback, earn achievements, build a 🔥 first-try streak
 - Stuck? Tap **Explain it to me** for a plain-language breakdown
 
@@ -46,7 +46,7 @@ prep-companion-apps/
   index.html             ← hub page linking every sprint
   excel/index.html       ← Excel Analyst Sprint (self-contained, no build step)
   sql/index.html         ← SQL Analyst Sprint (self-contained, sql.js via CDN)
-  tableau/index.html     ← Tableau Analyst Sprint (self-contained, drag-to-shelf viz builder)
+  tableau/index.html     ← Tableau Analyst Sprint (self-contained, tap-to-shelf viz builder)
   tools/check-syntax.js  ← dev check: node tools/check-syntax.js
   CHANGELOG.md           ← what shipped
   ROADMAP.md             ← what's next
