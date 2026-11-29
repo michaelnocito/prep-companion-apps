@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [1.17.0] — 2026-11-29 — Sign in to save progress
+- Signed-in progress now saves to the account and restores on other devices.
+- Pages without a sign-in button show "Sign in to save progress" on their home screen.
+
 ## v1.16.0 — November 29, 2026
 
 **The hub page, redone in candy design N.**
