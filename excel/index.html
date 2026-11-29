@@ -2,9 +2,10 @@
 <!--
   File: excel/index.html  (local copy: 2026_excel-sprint_v01.html)
   App: Excel Analyst Sprint (Part 1 of Analyst Sprint)
-  Version: 1.14.0
+  Version: 1.18.0
   Art: Srbina is drawn with Open Peeps by Pablo Stanley (CC0 1.0), generated with DiceBear.
   Changelog (newest first)
+  1.18.0 2026-11-29  Default color is Lime (a saved pick still wins). Link preview image and tags; Privacy link. Anonymous lesson start and finish events in analytics.
   1.14.0 2026-11-28  Answer modes on the 7 formula lessons: "How to answer" = Blocks · Fill · Type
                      (same as SQL v1.13.0). Shared default key candy.answer.v1 with a one-time tip.
                      The = stays required (a tile, fixed text, or typed). Decoy tiles teach common
@@ -48,6 +49,16 @@
   <title>Excel Analyst Sprint — Free Excel Practice Game for Data Analysts</title>
   <link rel="canonical" href="https://michaelnocito.github.io/prep-companion-apps/excel/">
   <meta name="description" content="Free Excel practice game for aspiring data analysts. 14 bite-size lessons — type real formulas from =SUM to =XLOOKUP with instant feedback, then turn the numbers into a business recommendation. No install, no account." />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Excel Analyst Sprint — Free Excel Practice Game for Data Analysts">
+  <meta property="og:description" content="Free Excel practice game for aspiring data analysts. 14 bite-size lessons — type real formulas from =SUM to =XLOOKUP with instant feedback, then turn the numbers into a business recommendation. No install, no account.">
+  <meta property="og:url" content="https://michaelnocito.github.io/prep-companion-apps/excel/">
+  <meta property="og:image" content="https://michaelnocito.github.io/prep-companion-apps/social/sprint-excel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Excel Analyst Sprint home screen on a phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://michaelnocito.github.io/prep-companion-apps/social/sprint-excel.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Nunito:wght@600;700;800&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
@@ -345,7 +356,7 @@
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.14.0';
+  const VERSION = '1.18.0';
   const KEY = 'excelSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'excelSprint.theme.v1';
@@ -921,7 +932,7 @@
     const t = read(THEME_KEY) || read(OLD_THEME_KEY) || {};
     const saved = t.mode === 'dark' || t.mode === 'light';
     return { mode: saved ? t.mode : (mq('(prefers-color-scheme: dark)') ? 'dark' : 'light'),
-             flavor: FLAVORS.some(f => f.id === t.flavor) ? t.flavor : 'aqua', saved };
+             flavor: FLAVORS.some(f => f.id === t.flavor) ? t.flavor : 'lime', saved };
   }
   function saveTheme() { try { const o = { flavor: theme.flavor }; if (theme.saved) o.mode = theme.mode; localStorage.setItem(THEME_KEY, JSON.stringify(o)); } catch (e) {} }
   let theme = loadTheme();
@@ -1105,7 +1116,7 @@
         <p><b>Ready for the full course?</b> <a href="${KIT_URL}">Excel Prep Kit · 51 free lessons →</a></p>
         <p>Want the formulas built up from the inside out rather than pasted in finished? <em>Excel for Analysts</em> is 95 pages, one idea per lesson, enough to rebuild a workbook you did not write. <a href="https://michaelnocito.gumroad.com/l/excel-for-analysts" target="_blank" rel="noopener" data-ga="book">Excel for Analysts, $19 →</a></p>
         <p>More free kits: <a href="https://michaelnocito.github.io/analyst-prep-kit/sql/">SQL</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/python/">Python</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/tableau/">Tableau</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/powerbi/">Power BI</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/stats/">Stats</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/chart-literacy/">Chart Literacy</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/forecasting/">Forecasting</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/interview/">Interview</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/">All kits ↗</a></p>
-        <p>Continue the story: <a href="../sql/">SQL Analyst Sprint ↗</a> · Built by <a href="https://michaelnocito.github.io">Michael Nocito</a> · <a href="https://github.com/michaelnocito/prep-companion-apps">GitHub ↗</a></p>
+        <p>Continue the story: <a href="../sql/">SQL Analyst Sprint ↗</a> · Built by <a href="https://michaelnocito.github.io">Michael Nocito</a> · <a href="https://github.com/michaelnocito/prep-companion-apps">GitHub ↗</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/privacy.html">Privacy</a></p>
       </footer>
         </div>
       </div>`;
@@ -1284,6 +1295,13 @@
     const c = $('gcount'); if (c) c.textContent = n + (n === 1 ? ' term' : ' terms');
   }
 
+  /* ── Analytics: which lesson only, never answers or personal data ── */
+  function track(name, extra) {
+    if (!window.gtag) return;
+    const data = { sprint: 'excel', lesson_number: ui.lesson + 1, is_replay: save.done.includes(ui.lesson) };
+    window.gtag('event', name, Object.assign(data, extra));
+  }
+
   /* ── Grading ── */
   function solved() {
     const i = ui.lesson, l = lessons[i], fresh = !save.done.includes(i);
@@ -1300,6 +1318,7 @@
       }
     }
     persist(); stopTimer();
+    track('lesson_complete', { is_replay: !fresh });
     ui.fb = { kind: 'ok', msg: note + l.success };
     render(); focusSel('#dock .cont');
     confetti(fresh && note ? 60 : 28);
@@ -1399,7 +1418,7 @@
       case 'quit': ui.fb = null; stopTimer(); go('home'); break;
       case 'continue': { const n = nextIdx(); if (n < 0) { ui.back = 'home'; go('done'); } else openLesson(n); break; }
       case 'open': openLesson(+el.dataset.i); break;
-      case 'start': go('question'); startTimer(); break;
+      case 'start': go('question'); startTimer(); track('lesson_start'); break;
       case 'pick': if (ui.fb) return; ui.pick = ui.order[+el.dataset.k]; render(); focusSel(`[data-act="pick"][data-k="${el.dataset.k}"]`); break;
       case 'check': check(); break;
       case 'retry': ui.fb = null; if (L().mode === 'buttons') ui.pick = null; render(); focusAnswer(); break;

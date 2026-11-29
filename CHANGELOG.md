@@ -6,6 +6,16 @@ restructures or breaking changes.
 
 ---
 
+## [1.18.0] — 2026-11-29 — Share images, privacy link, lesson tracking
+- Each sprint has its own default color: Excel Lime, SQL Blueberry, Tableau
+  Tangerine. A color the learner picked still wins. The hub stays Aqua.
+- All four pages have a 1200×630 link preview image and social tags.
+- All four pages link to the privacy policy.
+- Sprints send two analytics events, `lesson_start` and `lesson_complete`
+  (sprint, lesson number, replay yes/no). No answers or personal data.
+
+---
+
 ## [1.17.0] — 2026-11-29 — Sign in to save progress
 - Signed-in progress now saves to the account and restores on other devices.
 - Pages without a sign-in button show "Sign in to save progress" on their home screen.

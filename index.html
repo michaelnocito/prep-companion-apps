@@ -2,9 +2,10 @@
 <!--
   File: index.html  (local copy: 2026_sprint-hub_v01.html)
   App: Analyst Sprint hub
-  Version: 1.16.0
+  Version: 1.18.0
   Art: Srbina is drawn with Open Peeps by Pablo Stanley (CC0 1.0), generated with DiceBear.
   Changelog (newest first)
+  1.18.0 2026-11-29  Link preview image and tags; Privacy link.
   1.16.0 2026-11-29  Candy design N: story card, next-sprint card with progress read from each sprint's
                      saved data, color picker (shared keys candy.theme.v1 and candy.hint.v1), collapsed
                      Prep Kit and About rows, one button in the dock.
@@ -40,6 +41,16 @@
   <title>Analyst Sprint — Free Excel, SQL &amp; Tableau Practice Games for Data Analysts</title>
   <link rel="canonical" href="https://michaelnocito.github.io/prep-companion-apps/">
   <meta name="description" content="Free practice games for data analysts — learn Excel formulas, SQL queries and Tableau charts one small task at a time, with instant feedback. Companion games to the Analyst Prep Kit. No install, no account.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Analyst Sprint — Free Excel, SQL &amp; Tableau Practice Games for Data Analysts">
+  <meta property="og:description" content="Free practice games for data analysts — learn Excel formulas, SQL queries and Tableau charts one small task at a time, with instant feedback. Companion games to the Analyst Prep Kit. No install, no account.">
+  <meta property="og:url" content="https://michaelnocito.github.io/prep-companion-apps/">
+  <meta property="og:image" content="https://michaelnocito.github.io/prep-companion-apps/social/sprint-suite.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Analyst Sprint: free Excel, SQL and Tableau practice games">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://michaelnocito.github.io/prep-companion-apps/social/sprint-suite.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Nunito:wght@600;700;800&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
@@ -241,12 +252,12 @@
     </details>
 
     <details class="card raised" id="about">
-      <summary class="rowbtn press"><span class="rowicon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.5"/></svg></span><span class="rowtext"><span>About</span><small>Version <span class="vnum">1.16.0</span>, coming next, links</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+      <summary class="rowbtn press"><span class="rowicon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.5"/></svg></span><span class="rowtext"><span>About</span><small>Version <span class="vnum">1.18.0</span>, coming next, links</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
       <div class="rowbody">
         <p>Each sprint is 14 short lessons in one skill: Excel formulas, SQL queries run in your browser, or Tableau-style charts. One task per screen, instant feedback, and a story that carries from one part to the next. Your progress is saved in this browser.</p>
         <p><b>Coming next:</b> Python and Stats.</p>
-        <p class="links">Built by <a href="https://michaelnocito.github.io">Michael Nocito</a> · <a href="https://github.com/michaelnocito/prep-companion-apps">GitHub ↗</a></p>
-        <p class="ver">v<span class="vnum">1.16.0</span> · Art: Open Peeps by Pablo Stanley (CC0)</p>
+        <p class="links">Built by <a href="https://michaelnocito.github.io">Michael Nocito</a> · <a href="https://github.com/michaelnocito/prep-companion-apps">GitHub ↗</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/privacy.html">Privacy</a></p>
+        <p class="ver">v<span class="vnum">1.18.0</span> · Art: Open Peeps by Pablo Stanley (CC0)</p>
       </div>
     </details>
   </main>
@@ -256,7 +267,7 @@
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.16.0';
+  const VERSION = '1.18.0';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEYS = ['sqlSprint.theme.v1', 'excelSprint.theme.v1', 'tableauSprint.theme.v1'];
   /* Story order. `lessons` must match each sprint's lesson count (the tests check it). */
