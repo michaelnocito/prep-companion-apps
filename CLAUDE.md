@@ -40,6 +40,12 @@ repos pointing here — don't push game changes there.
 - Every lesson has a `why` (career context) and a `kitMatch` link to the
   matching prep-kit lesson.
 
+## Hub page
+
+Candy design N (v1.16.0 on). It reads each sprint's saved data to pick the
+next sprint and never writes it. `SPRINTS` in the page holds each save key
+and lesson count; change them when a sprint's count changes.
+
 ## Adding a new sprint (the checklist)
 
 1. Copy the closest existing game (`sql/index.html` is the newest) into
@@ -51,7 +57,8 @@ repos pointing here — don't push game changes there.
    recommendation lesson.
 4. Continue the story: opening "story so far" panel + link to the
    previous part; previous part's completion screen links forward.
-5. Update: hub `index.html` (new card, remove from "Coming next"),
+5. Update: hub `index.html` (new sprint card, its entry in `SPRINTS`,
+   the "of 3" part counts, remove from "Coming next" in About),
    `README.md` table, `ROADMAP.md`, footer links in the new game
    ("← All sprints", prep-kit kit links, GitHub link).
 6. Cross-promo: point that kit's "Learn by playing" callout in

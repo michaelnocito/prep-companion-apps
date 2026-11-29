@@ -43,7 +43,7 @@ The sprints are the warm-up; the prep kit is the full course — Excel, SQL, Pyt
 
 ```
 prep-companion-apps/
-  index.html             ← hub page linking every sprint
+  index.html             ← hub page: next sprint, progress, links
   excel/index.html       ← Excel Analyst Sprint (self-contained, no build step)
   sql/index.html         ← SQL Analyst Sprint (self-contained, sql.js via CDN)
   tableau/index.html     ← Tableau Analyst Sprint (self-contained, tap-to-shelf viz builder)

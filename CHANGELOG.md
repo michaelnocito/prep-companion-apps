@@ -6,6 +6,21 @@ restructures or breaking changes.
 
 ---
 
+## v1.16.0 — November 29, 2026
+
+**The hub page, redone in candy design N.**
+
+- Story card, one large card for the next sprint, rows for the other two, and
+  one button: Start, Continue or Review.
+- Progress is read from each sprint's saved data. The hub never writes it.
+- Color picker and one-time color tip shared with the sprints. Long color
+  names no longer wrap the picker on the hub.
+- Prep Kit links and About are collapsed rows. All sprint links work without
+  JavaScript.
+- Copy fix: Tableau is tap-to-shelf, not drag.
+
+---
+
 ## v1.15.0 — November 28, 2026
 
 **The Tableau sprint, rebuilt in candy design N.**
