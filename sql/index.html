@@ -362,7 +362,7 @@
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.18.0';
+  const VERSION = '1.19.0';
   const KEY = 'sqlSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'sqlSprint.theme.v1';
@@ -939,6 +939,7 @@
           <button class="tilebtn" data-act="screen" data-s="achievements"><b>Achievements</b><span>${ACH.filter(a => a.ok(save)).length}/${ACH.length}</span></button>
           <button class="tilebtn warm" data-act="screen" data-s="lunch"><b>Lunch break</b><span>Served ${save.served}</span></button>
           <button class="tilebtn" data-act="screen" data-s="mydata"><b>My data</b><span>${save.att.length} attempts</span></button>
+          <a class="tilebtn" href="https://michaelnocito.github.io/analyst-prep-kit/drill/"><b>SQL Drill</b><span>6 real projects ↗</span></a>
           <a class="tilebtn mdtile" href="../"><b>All sprints</b><span>Excel · SQL · Tableau</span></a>
         </div></div>
       </div>
@@ -1061,6 +1062,7 @@
       ${stats3()}
       <div class="card pad">${lessons.map((l, i) => `<div class="lrow" style="cursor:default"><span class="mark ${save.done.includes(i) ? 'done' : 'todo'}" aria-hidden="true">${save.done.includes(i) ? IC.check : ''}</span><span>${esc(l.title)}</span></div>`).join('')}</div>
       <div class="card pad"><span class="eyebrow">Next in the story</span><p>Srbina has the numbers, but the room can’t read a result grid. Part 3 makes the data seen.</p></div>
+      <a class="kit" href="https://michaelnocito.github.io/analyst-prep-kit/drill/">Keep going: SQL Drill · 6 real projects ↗</a>
       <a class="kit" href="${KIT_URL}">Go deeper: SQL Prep Kit · 47 free lessons ↗</a>`;
     return [backTop('Summary'), body, `<a class="go gloss" href="../tableau/"><span>Next: Tableau Sprint</span></a>`, ''];
   }
