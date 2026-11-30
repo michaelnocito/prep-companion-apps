@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## SQL v1.19.0 — 2026-11-30
+
+- Summary screen and More row link to SQL Drill (six real-project query tracks).
+
 ## [1.18.0] — 2026-11-29 — Share images, privacy link, lesson tracking
 - Each sprint has its own default color: Excel Lime, SQL Blueberry, Tableau
   Tangerine. A color the learner picked still wins. The hub stays Aqua.
