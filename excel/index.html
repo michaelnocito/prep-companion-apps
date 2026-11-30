@@ -44,6 +44,8 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
     gtag('config', 'G-6C09BL3WH1');
   </script>
   <title>Excel Analyst Sprint — Free Excel Practice Game for Data Analysts</title>
@@ -340,23 +342,99 @@
     .palhint::before{content:"";position:absolute;top:-5px;left:24px;width:12px;height:12px;background:var(--warm);transform:rotate(45deg);border-radius:2px}
     .palhint>span{flex:1;min-width:0;position:relative}
     .palhint button{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;box-shadow:0 1px 3px rgba(20,50,80,.12);position:relative}
+    /* site-standards v01 (2026-11-30): skip link, breadcrumb, site footer, privacy choices, dock scroll padding */
+    html{scroll-padding-bottom:calc(var(--dockh,96px) + 16px)}
+    .skip{position:absolute;left:12px;top:-80px;z-index:50;padding:10px 16px;border-radius:999px;background:var(--card);color:var(--tdeep);font-weight:800;box-shadow:var(--shadow);text-decoration:none}
+    .skip:focus{position:static;display:inline-block;margin:8px 16px 0}
+    main:focus{outline:none}
+    .top:has(>.crumb){flex-wrap:wrap;row-gap:0}
+    .crumb{flex-basis:100%;margin:-8px 0 -6px}
+    .crumb ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:800;flex-wrap:wrap}
+    .crumb a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--tdeep);text-decoration:none}
+    .crumb a:hover{text-decoration:underline}
+    .crumb [aria-current]{color:var(--muted)}
+    .crumb .sep{color:var(--muted)}
+    .sitefoot{margin-top:6px;padding:14px 4px 4px;border-top:1px solid var(--line)}
+    .sitefoot h2{margin:0 0 4px;font-family:var(--sans);font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+    .sitefoot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px}
+    .sitefoot li a,.sitefoot li button{display:flex;align-items:center;min-height:44px;width:100%;padding:0 4px;border:0;background:none;color:var(--tdeep);font:inherit;font-weight:800;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+    .sitefoot li a:hover,.sitefoot li button:hover{text-decoration:underline}
+    .sitefoot .wide{grid-column:1/-1}
+    .sitefoot .legal{margin:8px 4px 0;font-size:12px;color:var(--muted)}
+    .choices{margin:6px 0 4px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
+    .choices h3{margin:0;font-family:var(--round);font-weight:400;font-size:20px}
+    .choices p{margin:0;font-size:14px}
+    .choices .note{color:var(--muted)}
+    .gaswitch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;padding:8px 12px;border:0;border-radius:14px;background:var(--tile);color:var(--ink);font:inherit;font-weight:800;text-align:left;cursor:pointer}
+    .gaswitch .knob{width:46px;height:28px;flex:none;border-radius:999px;background:var(--pe);position:relative}
+    .gaswitch .knob::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+    .gaswitch[aria-checked="true"] .knob{background:var(--fb)}
+    .gaswitch[aria-checked="true"] .knob::after{left:21px}
+    @media (max-width:340px){.sitefoot ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
     [hidden]{display:none!important}
   </style>
 </head>
 <body>
+<a class="skip" href="#screen">Skip to content</a>
 <div id="fx" aria-hidden="true"></div>
 <div id="live" class="sr-only" aria-live="polite"></div>
 <div class="app" id="app">
   <header class="top" id="top"></header>
   <div class="palette" id="palette" role="group" aria-label="Colors and light mode" hidden></div>
 <div class="palhint" id="palhint" data-for="palette" role="note" hidden><span><b>New here?</b> Tap a color to make it yours. It follows you to every page.</span><button type="button" aria-label="Got it, hide the color tip">Got it</button></div>
-  <main id="screen"><noscript><p>This game needs JavaScript turned on.</p></noscript></main>
+  <main id="screen" tabindex="-1"><noscript><p>This game needs JavaScript turned on.</p></noscript></main>
   <div class="dock" id="dock"></div>
 </div>
+<script>window.SITE_NAV = {crumb:['All sprints','../','Excel Sprint'],links:[['All sprints','../']],ver:'1.19.0'};</script>
+<script>
+/* site-standards v01 (2026-11-30): breadcrumb, site footer with Privacy choices, dock height for scroll padding.
+   Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], ver:'x'} before this runs. */
+(function () {
+  var HUB = 'https://michaelnocito.github.io/analyst-prep-kit/';
+  var cfg = window.SITE_NAV || {};
+  var open = false;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function gaOff() { try { return localStorage.getItem('gaOptOut') === '1'; } catch (e) { return false; } }
+  var BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+  window.siteCrumb = function () {
+    var c = cfg.crumb || ['Analyst Prep Kit', HUB, document.title];
+    return '<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="' + esc(c[1]) + '">' + BACK + esc(c[0]) + '</a></li><li class="sep" aria-hidden="true">/</li><li aria-current="page">' + esc(c[2]) + '</li></ol></nav>';
+  };
+  window.siteFooter = function () {
+    var links = (cfg.links || []).concat([['All kits', HUB], ['Guides', HUB + 'guides/'], ['About', HUB + 'about.html'], ['Contact', HUB + 'contact.html'], ['Privacy', HUB + 'privacy.html'], ['Terms', HUB + 'terms.html']]);
+    return '<footer class="sitefoot" aria-labelledby="sitefoot-h"><h2 id="sitefoot-h">Analyst Prep Kit</h2><nav aria-label="Site"><ul>' +
+      links.map(function (l) { return '<li><a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a></li>'; }).join('') +
+      '<li class="wide"><button type="button" data-site="choices" aria-expanded="' + open + '" aria-controls="site-choices">Privacy choices</button></li></ul></nav>' +
+      '<div class="choices" id="site-choices"' + (open ? '' : ' hidden') + '><h3>Privacy choices</h3>' +
+      '<p>This site counts visits with Google Analytics so we can see which lessons help. It never sees your answers. Your progress stays on this device unless you sign in.</p>' +
+      '<button type="button" class="gaswitch" role="switch" data-site="ga" aria-checked="' + !gaOff() + '"><span>Count my visits</span><span class="knob" aria-hidden="true"></span></button>' +
+      '<p class="note">This choice applies on this device to every page of the site, starting with the next page you open. Cookies and ads are covered in the <a href="' + HUB + 'privacy.html">privacy policy</a>.</p></div>' +
+      '<p class="legal">Free to use. Names and data are fictional. © 2026 Michael Nocito' + (cfg.ver ? ' · v' + esc(cfg.ver) : '') + '</p></footer>';
+  };
+  function say(t) { var l = document.getElementById('live'); if (l) l.textContent = t; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-site]'); if (!b) return;
+    if (b.dataset.site === 'choices') {
+      open = !open; var p = document.getElementById('site-choices'); if (p) p.hidden = !open; b.setAttribute('aria-expanded', String(open));
+    } else if (b.dataset.site === 'ga') {
+      var on = b.getAttribute('aria-checked') !== 'true';
+      try { if (on) localStorage.removeItem('gaOptOut'); else localStorage.setItem('gaOptOut', '1'); } catch (err) {}
+      b.setAttribute('aria-checked', String(on)); say(on ? 'Visits will be counted' : 'Visits will not be counted');
+    }
+  });
+  function dockH() { var d = document.querySelector('.dock'); if (d) document.documentElement.style.setProperty('--dockh', d.offsetHeight + 'px'); }
+  function fill() {
+    document.querySelectorAll('[data-site-crumb]').forEach(function (el) { el.outerHTML = window.siteCrumb(); });
+    document.querySelectorAll('[data-site-footer]').forEach(function (el) { el.outerHTML = window.siteFooter(); });
+  }
+  function watch() { fill(); dockH(); var d = document.querySelector('.dock'); if (d && window.ResizeObserver) new ResizeObserver(dockH).observe(d); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
+</script>
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.18.0';
+  const VERSION = '1.19.0';
   const KEY = 'excelSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'excelSprint.theme.v1';
@@ -1079,7 +1157,7 @@
   /* ── Screens ── */
   function homeView() {
     const n = nextIdx(), all = n < 0;
-    const top = `<div class="brand">Excel Analyst Sprint</div>${palBtn()}<button class="pill" data-act="glossary">Glossary</button>`;
+    const top = `${siteCrumb()}<div class="brand">Excel Analyst Sprint</div>${palBtn()}<button class="pill" data-act="glossary">Glossary</button>`;
     const pct = Math.round(save.done.length / lessons.length * 100);
     const units = UNITS.map((u, k) => `<div class="unit"><div class="uhead"><b>${k + 1}. ${esc(u.name)}</b><span>${u.lessons.filter(i => save.done.includes(i)).length}/${u.lessons.length}</span></div>${u.lessons.map(i => {
       const done = save.done.includes(i), nx = i === n, open = isOpen(i);
@@ -1119,7 +1197,8 @@
         <p>Continue the story: <a href="../sql/">SQL Analyst Sprint ↗</a> · Built by <a href="https://michaelnocito.github.io">Michael Nocito</a> · <a href="https://github.com/michaelnocito/prep-companion-apps">GitHub ↗</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/privacy.html">Privacy</a></p>
       </footer>
         </div>
-      </div>`;
+      </div>      ${siteFooter()}
+    `;
     const dock = dockGo(all ? 'See summary' : save.done.length ? 'Continue' : 'Start', 'continue');
     return [top, body, dock, ''];
   }

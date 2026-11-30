@@ -6,6 +6,19 @@ restructures or breaking changes.
 
 ---
 
+## [1.19.0] — 2026-11-30 — Site navigation and privacy choices
+- Every page has a "Skip to content" link and a breadcrumb back up
+  (sprints: "All sprints / <Sprint>"; hub: "Analyst Prep Kit / Analyst Sprint").
+- Home on each page ends with a site footer: All sprints, All kits, Guides,
+  About, Contact, Privacy, Terms and a Privacy choices panel with a
+  "Count my visits" switch (same `gaOptOut` key as `?ga=off`).
+- Google Analytics starts with Consent Mode defaults: ads storage off
+  everywhere, analytics storage off for EEA, UK and Swiss visitors.
+- The page scrolls a focused control clear of the bottom dock.
+- Lesson screens are unchanged (focus mode, no footer).
+
+---
+
 ## [1.18.1] — 2026-11-30 — No prices
 - SQL and Excel closing book links now say "Download the free guide here"
   instead of showing "$19". These were missed by the 2026-11-20 cleanup.
