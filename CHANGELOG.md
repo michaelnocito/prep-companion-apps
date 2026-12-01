@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [1.19.1] — 2026-12-01 — Tableau kit lesson count
+- The Tableau sprint now links the Tableau Prep Kit as 30 lessons (it was
+  rebuilt with 30; the link still said 32).
+
 ## [1.19.0] — 2026-11-30 — Site navigation and privacy choices
 - Every page has a "Skip to content" link and a breadcrumb back up
   (sprints: "All sprints / <Sprint>"; hub: "Analyst Prep Kit / Analyst Sprint").

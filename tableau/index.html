@@ -1155,7 +1155,7 @@
         <div class="rowbody" id="aboutBody"${ui.aboutOpen ? '' : ' hidden'}>
       <p class="ver">v${VERSION}<br><span class="credit">Art: Open Peeps by Pablo Stanley (CC0)</span></p>
       <footer class="foot">
-        <p><b>Ready for the full course?</b> <a href="${KIT_URL}">Tableau Prep Kit · 32 free lessons →</a></p>
+        <p><b>Ready for the full course?</b> <a href="${KIT_URL}">Tableau Prep Kit · 30 free lessons →</a></p>
         <p>More free kits: <a href="https://michaelnocito.github.io/analyst-prep-kit/excel/">Excel</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/sql/">SQL</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/python/">Python</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/powerbi/">Power BI</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/stats/">Stats</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/chart-literacy/">Chart Literacy</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/forecasting/">Forecasting</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/interview/">Interview</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/">All kits ↗</a></p>
         <p>Earlier parts: <a href="../excel/">Excel ↗</a> · <a href="../sql/">SQL Analyst Sprint ↗</a> · Built by <a href="https://michaelnocito.github.io">Michael Nocito</a> · <a href="https://github.com/michaelnocito/prep-companion-apps">GitHub ↗</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/privacy.html">Privacy</a></p>
       </footer>
@@ -1325,7 +1325,7 @@
       ${stats3()}
       <div class="card pad">${lessons.map((l, i) => `<div class="lrow" style="cursor:default"><span class="mark ${save.done.includes(i) ? 'done' : 'todo'}" aria-hidden="true">${save.done.includes(i) ? IC.check : ''}</span><span>${esc(l.title)}</span></div>`).join('')}</div>
       <div class="card pad"><span class="eyebrow">Next in the story</span><p>Srbina went from a spreadsheet to a database to a picture the room can read. Part 4, Python, is planned.</p></div>
-      <a class="kit" href="${KIT_URL}">Go deeper: Tableau Prep Kit · 32 free lessons ↗</a>`;
+      <a class="kit" href="${KIT_URL}">Go deeper: Tableau Prep Kit · 30 free lessons ↗</a>`;
     return [backTop('Summary'), body, `<a class="go gloss" href="../"><span>All sprints</span></a>`, ''];
   }
 
