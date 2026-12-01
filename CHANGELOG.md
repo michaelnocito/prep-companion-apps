@@ -16,6 +16,9 @@ restructures or breaking changes.
   everywhere, analytics storage off for EEA, UK and Swiss visitors.
 - The page scrolls a focused control clear of the bottom dock.
 - Lesson screens are unchanged (focus mode, no footer).
+- Top-row pills, color dots, dark-mode and hint buttons and the sign-in
+  button are now 44px tall; the color row stays on one line at 390px.
+- Excel Sprint links to the Excel Prep Kit as 43 lessons (was 51).
 
 ---
 
