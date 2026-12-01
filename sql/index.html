@@ -1026,7 +1026,7 @@
         <div class="rowbody" id="aboutBody"${ui.aboutOpen ? '' : ' hidden'}>
       <p class="ver">v${VERSION} · Runs on SQLite<br><span class="credit">Art: Open Peeps by Pablo Stanley (CC0)</span></p>
       <footer class="foot">
-        <p><b>Ready for the full course?</b> <a href="${KIT_URL}">SQL Prep Kit · 47 free lessons →</a></p>
+        <p><b>Ready for the full course?</b> <a href="${KIT_URL}">SQL Prep Kit · 55 free lessons →</a></p>
         <p>Every query here was worked through line by line. <em>SQL for Analysts</em> does that for 239 pages, including the two ways a join silently breaks and how to find where a total went. <a href="https://michaelnocito.gumroad.com/l/sql-for-analysts" target="_blank" rel="noopener" data-ga="book">Download the free guide here →</a></p>
         <p>More free kits: <a href="https://michaelnocito.github.io/analyst-prep-kit/excel/">Excel</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/python/">Python</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/tableau/">Tableau</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/powerbi/">Power BI</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/stats/">Stats</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/chart-literacy/">Chart Literacy</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/forecasting/">Forecasting</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/interview/">Interview</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/">All kits ↗</a></p>
         <p>Played the prequel? <a href="../excel/">Excel Analyst Sprint ↗</a> · Built by <a href="https://michaelnocito.github.io">Michael Nocito</a> · <a href="https://github.com/michaelnocito/prep-companion-apps">GitHub ↗</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/privacy.html">Privacy</a></p>
@@ -1141,7 +1141,7 @@
       ${stats3()}
       <div class="card pad">${lessons.map((l, i) => `<div class="lrow" style="cursor:default"><span class="mark ${save.done.includes(i) ? 'done' : 'todo'}" aria-hidden="true">${save.done.includes(i) ? IC.check : ''}</span><span>${esc(l.title)}</span></div>`).join('')}</div>
       <div class="card pad"><span class="eyebrow">Next in the story</span><p>Srbina has the numbers, but the room can’t read a result grid. Part 3 makes the data seen.</p></div>
-      <a class="kit" href="${KIT_URL}">Go deeper: SQL Prep Kit · 47 free lessons ↗</a>`;
+      <a class="kit" href="${KIT_URL}">Go deeper: SQL Prep Kit · 55 free lessons ↗</a>`;
     return [backTop('Summary'), body, `<a class="go gloss" href="../tableau/"><span>Next: Tableau Sprint</span></a>`, ''];
   }
 
