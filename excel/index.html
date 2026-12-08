@@ -403,6 +403,19 @@
     .wkres.bad b{color:var(--bad)}
     .wkcap{margin:0;min-height:3.2em;font-weight:700;font-size:15px}
     .wkctl{display:flex;gap:8px}
+    /* Ask for help (v1.21.0) */
+    .ask{padding:0;overflow:hidden}
+    .askbody{padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px}
+    .askbody p{margin:0;font-size:14px}
+    .askchips{display:flex;gap:6px;flex-wrap:wrap}
+    .askchips button,.askgo button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--chipbg);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer}
+    .askgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .askgo button.main{background:linear-gradient(160deg,var(--fa),var(--fb) 60%,var(--fc));color:var(--fink)}
+    .askfor{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:12px;background:var(--tile);color:var(--tdeep);font-size:13px;font-weight:700}
+    .askq{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
+    .askmsg{min-height:1.4em;font-weight:700}
+    .askwarn{color:var(--muted)}
+    .wkstuck{width:100%;min-height:44px;border:0;border-radius:999px;background:var(--tile);color:var(--tdeep);font-weight:800;font-size:14px;cursor:pointer}
     .wkb{flex:1;min-height:44px;border:0;border-radius:999px;background:var(--chipbg);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer}
     .wkb.main{background:linear-gradient(160deg,var(--fa),var(--fb) 60%,var(--fc));color:var(--fink)}
     .wkb:disabled{opacity:.45;cursor:default}
@@ -471,7 +484,7 @@
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.20.0';
+  const VERSION = '1.21.0';
   const KEY = 'excelSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'excelSprint.theme.v1';
@@ -1284,7 +1297,8 @@
   function saveAns() { try { localStorage.setItem(ANS_KEY, JSON.stringify(ans)); } catch (e) {} }
   let ans = loadAns();
   const ui = { screen: 'home', blkOrder: [], blk: [], fillv: [], lesson: 0, misses: 0, missed: new Set(), order: [], pick: null, draft: '', fb: null, lastRes: null,
-               back: 'home', gOpen: null, gq: '', allOpen: false, paletteOpen: true, attemptNo: 0, lessonSecs: 0, csv: null, moreOpen: false, aboutOpen: false, resetArm: false, helper: false, beans: 0 };
+               back: 'home', gOpen: null, gq: '', allOpen: false, paletteOpen: true, attemptNo: 0, lessonSecs: 0, csv: null, moreOpen: false, aboutOpen: false, resetArm: false, helper: false, beans: 0,
+               ask: { open: false, q: '', step: null } };
   let helperTimer = null;
 
   /* ── Home story ── */
@@ -1396,7 +1410,7 @@
     const body = `<span class="eyebrow">${esc(l.badge)}</span><h1 tabindex="-1" class="prompt">${esc(l.task)}</h1>
       ${l.note ? `<p class="label" style="margin:0">${esc(l.note)}</p>` : ''}
       ${l.sheetOpen ? sheetHTML(true) : ''}
-      <details class="hint"${reveal ? ' open' : ''}><summary>Hint</summary><p>${fmt(l.hint)}</p>${reveal}</details>${ans}${res}${fb && fb.kind === 'ok' && l.demo ? demoHTML(l.demo) : ''}${fb && fb.kind === 'ok' && W && W.lesson === ui.lesson ? wkShell() : ''}`;
+      <details class="hint"${reveal ? ' open' : ''}><summary>Hint</summary><p>${fmt(l.hint)}</p>${reveal}</details>${ans}${res}${fb && fb.kind === 'ok' && l.demo ? demoHTML(l.demo) : ''}${fb && fb.kind === 'ok' && W && W.lesson === ui.lesson ? wkShell() : ''}${askHTML(l)}`;
     let dock, cls = '';
     if (!fb) dock = `<button class="soft" data-act="explain">Explain it to me</button>${dockGo('Check', 'check', ' id="checkBtn"')}`;
     else if (fb.kind === 'ok') { cls = 'ok fb'; dock = `<div class="fbrow">${face('smile', 44)}<p class="fbt"><b>Correct</b>${fmt(fb.msg)}</p></div><p class="whyl">Why it matters: ${fmt(l.why)}</p><button class="cont" data-act="next">Continue</button>`; }
@@ -1525,7 +1539,7 @@
   }
   function openLesson(i) {
     if (!isOpen(i)) return;
-    W = null; ui.lesson = i; ui.misses = 0; ui.pick = null; ui.draft = ''; ui.fb = null; ui.lastRes = null; ui.attemptNo = 0; ui.lessonSecs = 0; stopTimer();
+    W = null; ui.lesson = i; ui.misses = 0; ui.pick = null; ui.draft = ''; ui.fb = null; ui.lastRes = null; ui.attemptNo = 0; ui.lessonSecs = 0; ui.ask = { open: false, q: '', step: null }; stopTimer();
     ui.order = lessons[i].options ? shuffle(lessons[i].options) : [];
     const l = lessons[i];
     ui.blkOrder = l.tiles ? shuffle(l.tiles.map((t, k) => k)) : []; ui.blk = []; ui.fillv = [];
@@ -1594,6 +1608,67 @@
     W = b && b.steps.length ? Object.assign({ lesson: i, i: 0, k: 0, paused: false, jump: false, done: false, token: 0, panel: null }, b) : null;
   }
   const wkGridHTML = g => `<table class="sheet grid" aria-hidden="true"><thead><tr><th class="coord"></th>${g[0].map((_, k) => `<th class="coord">${String.fromCharCode(65 + k)}</th>`).join('')}</tr></thead><tbody>${g.map((r, i) => `<tr><th class="coord">${i + 1}</th>${r.map((v, k) => i === 0 ? `<th>${cellHTML(v)}</th>` : `<td class="v${typeof v === 'number' ? ' n' : ''}" data-r="${i + 1}" data-c="${k + 1}">${cellHTML(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+  /* ── Ask for help (v1.21.0): builds one prompt and hands it to the learner's own AI. No key, no server, nothing sent from this page. ── */
+  const ASK_CHIPS = [
+    ['Explain this step', 'Explain this in simpler steps.'],
+    ['Mock scenario', 'Give me a short mock scenario from a normal office job to practice this. Let me answer before you show the solution.'],
+    ['Use at work', 'Where would I use this at work? Give one real example.'],
+    ['I’m stuck', 'I’m stuck. Break it into smaller steps and ask me one question at a time.']
+  ];
+  const ASK_SITES = { claude: ['Claude', 'https://claude.ai/new?q='], chatgpt: ['ChatGPT', 'https://chatgpt.com/?q='], gemini: ['Gemini', 'https://gemini.google.com/app'] };
+  const plain = s => String(s == null ? '' : s).replace(/`/g, '').replace(/\s+/g, ' ').trim();
+  function askAnswer(l) {
+    let a = '';
+    if (l.mode === 'buttons') a = ui.pick || '';
+    else if (document.getElementById('q') || l.mode === 'formula') a = (builtFormula(l) || ui.draft || '').trim();
+    else a = (ui.draft || '').trim();
+    const fb = ui.fb, state = fb ? (fb.kind === 'ok' ? 'correct' : 'not correct yet') : 'not checked yet';
+    return a ? `${plain(a)} (${state})` : 'none yet';
+  }
+  function askPrompt() {
+    const l = L(), q = plain(ui.ask.q) || 'Explain this in simpler steps.';
+    const sheet = 'Practice sheet (columns A to E, row 1 is the header):\n' + SHEET.map(r => r.map(v => String(v).trim()).join(' | ')).join('\n');
+    const st = ui.ask.step;
+    return [
+      'I am learning Excel with a free practice app (Excel Sprint). Please help me understand, not just give the answer.',
+      `Lesson: ${plain(l.title)}.`,
+      `Question: ${plain(l.task)}`,
+      sheet,
+      `My answer so far: ${askAnswer(l)}`,
+      st ? `I am stuck on step ${st.n} of ${st.of} of the walkthrough: ${plain(st.cap)}` : '',
+      `My question: ${q}`,
+      'Answer in plain language and keep it short (about 120 words), with one small example from a normal office job. Do not use long lists. End with one short question to check I understood. Do not ask for real company data.'
+    ].filter(Boolean).join('\n');
+  }
+  function askHTML(l) {
+    const a = ui.ask, st = a.step;
+    return `<section class="card ask" id="ask"><button class="rowbtn press" data-act="askTog" aria-expanded="${a.open}" aria-controls="askBody"><span class="rowtext"><span>Ask for help</span><small>Ask Claude, ChatGPT or Gemini about this question</small></span>${IC.chev}</button>
+      <div class="askbody" id="askBody"${a.open ? '' : ' hidden'}>
+        <div class="askfor" id="askfor"${st ? '' : ' hidden'}><span id="askforT">${st ? `About step ${st.n} of ${st.of}` : ''}</span><button class="linkb" data-act="askStepClear">Clear</button></div>
+        <div class="askchips" role="group" aria-label="Quick questions">${ASK_CHIPS.map((c, k) => `<button data-act="askChip" data-k="${k}">${esc(c[0])}</button>`).join('')}</div>
+        <div><label class="label" for="askq">Your question (optional)</label><textarea id="askq" class="askq" rows="2" spellcheck="true" autocomplete="off" placeholder="Or type your own question">${esc(a.q)}</textarea></div>
+        <div class="askgo" role="group" aria-label="Where to ask"><button class="main" data-act="askGo" data-p="claude">Ask Claude</button><button data-act="askGo" data-p="chatgpt">Ask ChatGPT</button><button data-act="askGo" data-p="gemini">Ask Gemini</button><button data-act="askGo" data-p="copy">Copy prompt</button></div>
+        <p class="askmsg" id="askmsg" aria-live="polite"></p>
+        <p class="askwarn">This opens another site and uses your own account there. Do not paste real company data. AI can be wrong: the answer this app checks is the one that counts.</p>
+      </div></section>`;
+  }
+  function askCopy(t) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).catch(() => {}); return true; } } catch (e) {}
+    try { const x = document.createElement('textarea'); x.value = t; x.setAttribute('readonly', ''); x.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(x); x.select(); const ok = document.execCommand('copy'); x.remove(); return ok; } catch (e) { return false; }
+  }
+  function askGo(p) {
+    const text = askPrompt(), msg = $('askmsg'); let said;
+    const copied = askCopy(text);
+    if (p === 'copy') said = copied ? 'Copied. Paste it into any AI chat.' : 'Could not copy. Select the question and copy it by hand.';
+    else {
+      const [name, base] = ASK_SITES[p], url = p === 'gemini' ? base : base + encodeURIComponent(text);
+      if (url.length > 1900) { window.open(p === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/', '_blank', 'noopener'); said = `Copied. Paste it into ${name}.`; }
+      else { window.open(url, '_blank', 'noopener'); said = p === 'gemini' ? 'Copied. Paste it into Gemini.' : `Opened ${name} with your question. If the box is empty, paste: it is copied.`; }
+    }
+    if (msg) msg.textContent = said; say(said);
+    track('ask_help', { provider: p, from_step: !!ui.ask.step });
+  }
   function wkShell() {
     return `<section class="card wk" id="wk" aria-label="Step-by-step walkthrough"><div class="wkhead"><span class="eyebrow">Watch it work</span><span class="label" id="wkstep"></span></div>
       <div class="wkfx" id="wkfx" hidden><span aria-hidden="true">fx</span><code id="wkfxt"></code></div>
@@ -1602,6 +1677,7 @@
       <div class="wkres" id="wkres"><span class="label">Result</span><b id="wkchip"></b></div>
       <p class="wkcap" id="wkcap" aria-live="polite"></p>
       <div class="wkctl"><button class="wkb" data-act="wkPause" id="wkp">Pause</button><button class="wkb" data-act="wkNext" id="wkn">Next step</button><button class="wkb" data-act="wkReplay" id="wkr">Replay</button></div>
+      <button class="wkstuck" data-act="wkStuck">I'm stuck on this step</button>
       <details class="wkread"><summary>Read the steps</summary><ol>${W.steps.map(s => `<li>${fmt(s.cap)}</li>`).join('')}</ol></details></section>`;
   }
   /* The picture at step i, after k of its cells have been revealed. */
@@ -1829,6 +1905,22 @@
       case 'wkPause': if (W) { W.paused = !W.paused; wkPaint(); } break;
       case 'wkNext': if (W && !W.done) { W.jump = true; } break;
       case 'wkReplay': wkPlay(false); break;
+      case 'wkStuck': {
+        if (!W) break;
+        W.paused = true; wkPaint();
+        ui.ask.step = { n: W.i + 1, of: W.steps.length, cap: W.steps[W.i].cap };
+        ui.ask.open = true; ui.ask.q = ASK_CHIPS[3][1];
+        const b = $('askBody'), t = $('askq'), f = $('askfor');
+        if (b) { b.hidden = false; $('ask').querySelector('.rowbtn').setAttribute('aria-expanded', 'true'); }
+        if (t) t.value = ui.ask.q;
+        if (f) { f.hidden = false; $('askforT').textContent = `About step ${ui.ask.step.n} of ${ui.ask.step.of}`; }
+        const card = $('ask'); if (card && card.scrollIntoView) { try { card.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' }); } catch (e) {} }
+        say('Question set for step ' + ui.ask.step.n + '. Pick where to ask.'); break;
+      }
+      case 'askTog': { ui.ask.open = !ui.ask.open; $('askBody').hidden = !ui.ask.open; el.setAttribute('aria-expanded', String(ui.ask.open)); break; }
+      case 'askChip': { ui.ask.q = ASK_CHIPS[+el.dataset.k][1]; const t = $('askq'); if (t) t.value = ui.ask.q; break; }
+      case 'askStepClear': { ui.ask.step = null; const f = $('askfor'); if (f) f.hidden = true; break; }
+      case 'askGo': askGo(el.dataset.p); break;
       case 'next': if (ui.lesson >= lessons.length - 1) { ui.back = 'home'; go('done'); confetti(80); } else openLesson(ui.lesson + 1); break;
       case 'toggleAll': { ui.allOpen = !ui.allOpen; $('allList').hidden = !ui.allOpen; el.setAttribute('aria-expanded', String(ui.allOpen)); break; }
       case 'toggleMore': { ui.moreOpen = !ui.moreOpen; $('moreList').hidden = !ui.moreOpen; el.setAttribute('aria-expanded', String(ui.moreOpen)); break; }
@@ -1862,6 +1954,7 @@
   document.addEventListener('input', e => {
     if (e.target.id === 'q') ui.draft = e.target.value;
     if (e.target.classList && e.target.classList.contains('fin')) ui.fillv[+e.target.dataset.fi] = e.target.value;
+    if (e.target.id === 'askq') ui.ask.q = e.target.value;
     if (e.target.id === 'gq') { ui.gq = e.target.value; filterGlossary(); }
   });
   document.addEventListener('keydown', e => {
