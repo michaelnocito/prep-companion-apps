@@ -34,6 +34,12 @@ repos pointing here — don't push game changes there.
   run in the page's evaluator and are graded on the result.
   SQL: queries actually run (sql.js) and are graded on the result
   returned, not the text typed.
+- **The task stays visible (Michael, 2026-12-08, said more than once).** On
+  every question screen the "what do I do" text is pinned at the top
+  (`.taskbar`, sticky) so it is always visible next to the answer area and the
+  answer key. Never make the learner scroll back up to re-read it. Lessons
+  have no separate intro screen: the short refresher lives on the question
+  page, collapsed.
 - **Wording rules:** glossary button is "Explain it to me" (never
   "Learn this first"; no emoji in buttons from SQL v1.5.0 on). Don't use the phrase "plain English" in UI copy
   (removed as insensitive); say "plain-language".
