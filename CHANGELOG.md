@@ -6,6 +6,18 @@ restructures or breaking changes.
 
 ---
 
+## [1.20.0] — 2026-12-08 — Excel Sprint: Watch it work
+- After every right answer, a "Watch it work" card walks through the answer
+  step by step on a small sheet: the formula bar lights the part being worked,
+  cells light up one at a time, and the result builds (running total, COUNTIF
+  matches, XLOOKUP scan, IF branch, IFERROR fallback, TRIM).
+- Formula lessons trace the learner's own formula. The other lessons (read the
+  sheet, cell names, text vs number, PivotTable, TRIM, chart, recommendation)
+  have a short scene.
+- Pause, Next step and Replay; "Read the steps" lists the same steps as text.
+  With reduced motion the steps wait for a tap instead of playing.
+- Saved progress, stats and My data are unchanged.
+
 ## [1.19.1] — 2026-12-01 — Tableau kit lesson count
 - The Tableau sprint now links the Tableau Prep Kit as 30 lessons (it was
   rebuilt with 30; the link still said 32).

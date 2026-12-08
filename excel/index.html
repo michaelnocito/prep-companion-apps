@@ -2,9 +2,12 @@
 <!--
   File: excel/index.html  (local copy: 2026_excel-sprint_v01.html)
   App: Excel Analyst Sprint (Part 1 of Analyst Sprint)
-  Version: 1.18.0
+  Version: 1.20.0
   Art: Srbina is drawn with Open Peeps by Pablo Stanley (CC0 1.0), generated with DiceBear.
   Changelog (newest first)
+  1.20.0 2026-12-08  "Watch it work": after every right answer, a step-by-step animation on a small sheet (the formula bar lights the part being
+                     worked, cells light up one at a time, the result builds). Formula lessons trace the learner's own formula; the others
+                     have a short scene. Pause, Next step and Replay; steps listed as text; no motion with reduced-motion. Saved data unchanged.
   1.18.0 2026-11-29  Default color is Lime (a saved pick still wins). Link preview image and tags; Privacy link. Anonymous lesson start and finish events in analytics.
   1.14.0 2026-11-28  Answer modes on the 7 formula lessons: "How to answer" = Blocks · Fill · Type
                      (same as SQL v1.13.0). Shared default key candy.answer.v1 with a one-time tip.
@@ -372,6 +375,39 @@
     .gaswitch[aria-checked="true"] .knob::after{left:21px}
     @media (max-width:340px){.sitefoot ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
     /* site-standards tap44 v01 */ .pill,.top button,.xbtn,.palhint button{min-height:44px} .top button,.xbtn{min-width:44px} .palette .dot{height:44px} .small-pill,.storylink{display:inline-flex;align-items:center;min-height:44px} .palette{flex-wrap:nowrap} .palette .fname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    /* Watch it work (v1.20.0) */
+    .wk{padding:12px;display:flex;flex-direction:column;gap:8px}
+    .wkhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .wkfx{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--code);font-family:var(--mono);font-size:13px;overflow-x:auto}
+    .wkfx>span{font-style:italic;font-weight:700;color:var(--muted);flex:none}
+    .wkfx code{white-space:pre;color:var(--ink)}
+    .wkfx mark{background:var(--tile);color:var(--tdeep);border-radius:4px;padding:1px 2px;font-weight:700}
+    .wkfx mark.dim{background:none;color:var(--muted);text-decoration:line-through;font-weight:400}
+    .wkgrid{padding:0}
+    .wk td.v{transition:background-color .25s,color .25s,outline-color .25s;outline:2px solid transparent;outline-offset:-2px}
+    .wk td.n{text-align:right}
+    .wk td.wr{background:var(--tile);color:var(--tdeep)}
+    .wk td.wh{background:var(--ok-b);color:var(--ok-ink);outline-color:var(--ok-deep);font-weight:700}
+    .wk td.wm{background:var(--sep);color:var(--muted)}
+    .wk td.wp{outline-color:var(--fb);background:var(--warm);color:var(--warm-ink)}
+    .wk td.g0{background:#ffe3a3;color:#203040}.wk td.g1{background:#bfe3ff;color:#203040}.wk td.g2{background:#f9c6e0;color:#203040}
+    .wkpanel{border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+    .wkpanel table{width:100%;border-collapse:collapse;font-size:13px}
+    .wkpanel th,.wkpanel td{text-align:left;padding:3px 4px;border:0}
+    .wkpanel td:last-child,.wkpanel th:last-child{text-align:right}
+    .wkbar{display:grid;grid-template-columns:64px 1fr 56px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+    .wkbar i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--fa),var(--fb));transition:width .5s}
+    .wkbar b{text-align:right;font-family:var(--mono)}
+    .wkres{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:12px;background:var(--tile);min-height:44px}
+    .wkres b{font-family:var(--round);font-weight:400;font-size:19px;color:var(--tdeep);overflow-wrap:anywhere}
+    .wkres.bad b{color:var(--bad)}
+    .wkcap{margin:0;min-height:3.2em;font-weight:700;font-size:15px}
+    .wkctl{display:flex;gap:8px}
+    .wkb{flex:1;min-height:44px;border:0;border-radius:999px;background:var(--chipbg);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer}
+    .wkb.main{background:linear-gradient(160deg,var(--fa),var(--fb) 60%,var(--fc));color:var(--fink)}
+    .wkb:disabled{opacity:.45;cursor:default}
+    .wkread summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;font-size:13px;color:var(--tdeep)}
+    .wkread ol{margin:0 0 6px;padding-left:20px;font-size:14px}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -386,7 +422,7 @@
   <main id="screen" tabindex="-1"><noscript><p>This game needs JavaScript turned on.</p></noscript></main>
   <div class="dock" id="dock"></div>
 </div>
-<script>window.SITE_NAV = {crumb:['All sprints','../','Excel Sprint'],links:[['All sprints','../']],ver:'1.19.0'};</script>
+<script>window.SITE_NAV = {crumb:['All sprints','../','Excel Sprint'],links:[['All sprints','../']],ver:'1.20.0'};</script>
 <script>
 /* site-standards v01 (2026-11-30): breadcrumb, site footer with Privacy choices, dock height for scroll padding.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], ver:'x'} before this runs. */
@@ -435,7 +471,7 @@
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.19.0';
+  const VERSION = '1.20.0';
   const KEY = 'excelSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'excelSprint.theme.v1';
@@ -495,7 +531,7 @@
     function tokenize(src) {
       const t = []; let i = 0;
       while (i < src.length) {
-        const rest = src.slice(i); let m;
+        const rest = src.slice(i); let m; const before = t.length;
         if ((m = rest.match(/^\s+/))) { i += m[0].length; continue; }
         if (rest[0] === '"') {
           m = rest.match(/^"((?:[^"]|"")*)"/);
@@ -509,6 +545,7 @@
         else if (rest[0] === ';') throw new Stop('parse', 'Separate the parts of a function with commas.');
         else if (rest[0] === '&' || rest[0] === '^' || rest[0] === '%') throw new Stop('unsupported', `Excel may allow ${rest[0]}, but this game does not support it yet.`);
         else throw new Stop('parse', `The formula has a character it can’t read: ${rest[0]}`);
+        if (t.length > before) { t[t.length - 1].s = i; t[t.length - 1].e = i + m[0].length; }
         i += m[0].length;
       }
       return t;
@@ -518,15 +555,16 @@
       const t = tokenize(src); let p = 0, depth = 0;
       const peek = () => t[p];
       const isOp = (...v) => !!t[p] && t[p].k === 'op' && v.includes(t[p].v);
-      function binary(ops, next) { let a = next(); while (isOp(...ops)) { const op = t[p++].v; a = { k: 'bin', op, a, b: next() }; } return a; }
+      function binary(ops, next) { let a = next(); while (isOp(...ops)) { const op = t[p++].v; const b = next(); a = { k: 'bin', op, a, b, s: a.s, e: b.e }; } return a; }
       const expr = () => { if (++depth > MAX_DEPTH) throw new Stop('parse', 'That formula is nested too deeply.'); const n = binary(['=', '<>', '<', '>', '<=', '>='], addsub); depth--; return n; };
       const addsub = () => binary(['+', '-'], muldiv);
       const muldiv = () => binary(['*', '/'], unary);
       function unary() {
-        if (isOp('-', '+')) { const op = t[p++].v; if (++depth > MAX_DEPTH) throw new Stop('parse', 'That formula is nested too deeply.'); const n = { k: 'un', op, a: unary() }; depth--; return n; }
+        if (isOp('-', '+')) { const op = t[p++].v; if (++depth > MAX_DEPTH) throw new Stop('parse', 'That formula is nested too deeply.'); const st = t[p - 1].s; const a = unary(); const n = { k: 'un', op, a, s: st, e: a.e }; depth--; return n; }
         return primary();
       }
-      function primary() {
+      function primary() { const st = t[p] ? t[p].s : 0; const n = primary0(); n.s = st; n.e = t[p - 1].e; return n; }
+      function primary0() {
         const x = peek();
         if (!x) throw new Stop('parse', 'The formula stops early. Something is missing at the end.');
         p++;
@@ -733,7 +771,131 @@
     }
     const show = v => isErr(v) ? v.err : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : typeof v === 'number' ? String(Math.round(v * 1e9) / 1e9) : v;
     const equal = (a, b) => isErr(a) || isErr(b) ? isErr(a) && isErr(b) && a.err === b.err : typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 1e-7 : a === b;
-    return { run, show, equal, isErr, clean };
+    /* ── Walk-through steps (v1.20.0). Built on parse() and evaluate(), so every number shown is the real one. ── */
+    const colL = c => { let s = ''; while (c > 0) { s = String.fromCharCode(65 + (c - 1) % 26) + s; c = Math.floor((c - 1) / 26); } return s; };
+    const OPW = { '/': '÷', '*': '×', '<>': '≠', '>=': '≥', '<=': '≤' };
+    function walk(formula, grid) {
+      const src = clean(formula).trim(), off = src.startsWith('=') ? 1 : 0;
+      let tree; try { tree = parse(src.replace(/^=/, '')); } catch (e) { return null; }
+      const steps = [];
+      const ev = n => { try { return evaluate(n, grid); } catch (e) { return err('#VALUE!'); } };
+      const cellAt = (r, c) => { const row = grid[r - 1]; const v = row ? row[c - 1] : null; return v === undefined || v === '' ? null : v; };
+      const disp = v => v === null ? 'blank' : isErr(v) ? v.err : typeof v === 'string' ? '"' + v.replace(/^ +| +$/g, m => '␣'.repeat(m.length)) + '"' : show(v);
+      const rgOf = n => n.k === 'range' ? n.rg : n.k === 'ref' ? { r1: n.r, r2: n.r, c1: n.c, c2: n.c } : null;
+      const cellsOf = rg => { const o = []; for (let r = rg.r1; r <= rg.r2; r++) for (let c = rg.c1; c <= rg.c2; c++) o.push([r, c]); return o; };
+      const addr = rg => colL(rg.c1) + rg.r1 + (rg.r1 === rg.r2 && rg.c1 === rg.c2 ? '' : ':' + colL(rg.c2) + rg.r2);
+      const push = (n, o) => { o.f = src; if (!o.fx && n) o.fx = [[n.s + off, n.e + off, 'on']]; steps.push(o); };
+      const one = rg => ({ r1: rg[0], r2: rg[0], c1: rg[1], c2: rg[1] });
+      const posOf = (key, rg) => ev({ k: 'fn', name: 'MATCH', args: [key, { k: 'range', rg }, { k: 'val', v: 0 }] });
+      function scan(n, key, rg, label) {
+        const kv = ev(key), pos = posOf(key, rg), cs = cellsOf(rg), found = typeof pos === 'number', upto = found ? pos : cs.length;
+        const seq = cs.slice(0, upto).map(([r, c], i) => { const hit = found && i === upto - 1; return { cells: [[r, c]], cls: hit ? 'wh' : 'wm', chip: hit ? 'Found it' : 'Looking for ' + disp(kv) }; });
+        push(n, { cap: `${label} looks down ${addr(rg)} for ${disp(kv)}` + (found ? '. It stops at the first exact match.' : ' and finds no exact match.'), hl: [{ rg, cls: 'wr' }], seq });
+        return found ? pos : null;
+      }
+      function visit(n) {
+        if (n.k === 'val') return;
+        const rg = rgOf(n);
+        if (rg) {
+          const cs = cellsOf(rg);
+          push(n, { cap: cs.length === 1 ? `Excel reads ${addr(rg)}: ${disp(cellAt(cs[0][0], cs[0][1]))}.` : `Excel reads ${addr(rg)}: ${cs.length} cells.`, hl: [{ rg, cls: 'wr' }] });
+          return;
+        }
+        if (n.k === 'un') { visit(n.a); const v = ev(n); push(n, { cap: `Apply the ${n.op} sign: ${disp(v)}.`, chip: disp(v) }); return; }
+        if (n.k === 'bin') {
+          visit(n.a); visit(n.b);
+          const a = ev(n.a), b = ev(n.b), v = ev(n);
+          push(n, { cap: `${disp(a)} ${OPW[n.op] || n.op} ${disp(b)} gives ${disp(v)}.` + (isErr(v) && v.err === '#DIV/0!' ? ' Dividing by zero is not allowed.' : ''), chip: disp(v), bad: isErr(v) });
+          return;
+        }
+        fnStep(n);
+      }
+      function fnStep(n) {
+        const A = n.args, nm = n.name, v = ev(n);
+        const generic = () => { A.forEach(a => { if (!rgOf(a)) visit(a); }); push(n, { cap: `${nm} returns ${disp(v)}.`, chip: disp(v), bad: isErr(v) }); };
+        switch (nm) {
+          case 'SUM': case 'AVERAGE': {
+            A.forEach(a => { if (!rgOf(a)) visit(a); });
+            const seq = [], rgs = []; let tot = 0, cnt = 0;
+            A.forEach(a => { const rg = rgOf(a); if (!rg) return; rgs.push(rg); cellsOf(rg).forEach(([r, c]) => { const x = cellAt(r, c), isN = typeof x === 'number'; if (isN) { tot += x; cnt++; } seq.push({ cells: [[r, c]], cls: isN ? 'wh' : 'wm', chip: 'Running total: ' + show(tot) }); }); });
+            push(n, { cap: `${nm} ${nm === 'SUM' ? 'adds up' : 'collects'} every number in ${rgs.map(addr).join(' and ')}. Text and blanks are skipped.`, hl: rgs.map(rg => ({ rg, cls: 'wr' })), seq, chip: nm === 'SUM' ? disp(v) : 'Total: ' + show(tot) });
+            if (nm === 'AVERAGE') push(n, { cap: `Divide the total by how many numbers there are: ${show(tot)} ÷ ${cnt} = ${disp(v)}.`, chip: disp(v) });
+            return;
+          }
+          case 'COUNTIF': {
+            const rg = rgOf(A[0]); if (!rg) return generic();
+            if (A[1].k !== 'val') visit(A[1]);
+            const crit = ev(A[1]); let cnt = 0;
+            const seq = cellsOf(rg).map(([r, c]) => { const m = ev({ k: 'fn', name: 'COUNTIF', args: [{ k: 'range', rg: one([r, c]) }, A[1]] }) === 1; if (m) cnt++; return { cells: [[r, c]], cls: m ? 'wh' : 'wm', chip: 'Count so far: ' + cnt }; });
+            push(n, { cap: `COUNTIF checks each cell in ${addr(rg)} against ${disp(crit)}. A match turns green and adds 1.`, hl: [{ rg, cls: 'wr' }], seq, chip: disp(v) });
+            return;
+          }
+          case 'IF': {
+            visit(A[0]);
+            const c = ev(A[0]);
+            if (isErr(c)) { push(n, { cap: `The test returned ${c.err}, so IF returns that error.`, chip: disp(v), bad: true }); return; }
+            const t = typeof c === 'string' ? c.toUpperCase() === 'TRUE' : !!c, pick = t ? A[1] : A[2], other = t ? A[2] : A[1];
+            if (pick) visit(pick);
+            const fx = []; if (pick) fx.push([pick.s + off, pick.e + off, 'on']); if (other) fx.push([other.s + off, other.e + off, 'dim']);
+            push(n, { cap: `The test is ${t ? 'TRUE' : 'FALSE'}, so IF returns ${pick ? 'its ' + (t ? 'second' : 'third') + ' part' : 'FALSE'}: ${disp(v)}. The other part is skipped.`, fx, chip: disp(v) });
+            return;
+          }
+          case 'IFERROR': {
+            visit(A[0]);
+            const f = ev(A[0]), bad = isErr(f);
+            if (bad) visit(A[1]);
+            push(n, { cap: bad ? `${f.err} is an error, so IFERROR returns its backup: ${disp(v)}.` : `No error, so IFERROR passes the result through: ${disp(v)}.`, fx: [[A[bad ? 1 : 0].s + off, A[bad ? 1 : 0].e + off, 'on'], [A[bad ? 0 : 1].s + off, A[bad ? 0 : 1].e + off, 'dim']], chip: disp(v) });
+            return;
+          }
+          case 'TRIM': {
+            visit(A[0]);
+            const x = ev(A[0]), rg = rgOf(A[0]);
+            push(n, { cap: `TRIM removes extra spaces: ${disp(x)} becomes ${disp(v)}.`, hl: rg ? [{ rg, cls: 'wp' }] : [], chip: disp(v) });
+            return;
+          }
+          case 'MATCH': {
+            if (A[0].k !== 'val') visit(A[0]);
+            const rg = rgOf(A[1]); if (!rg) return generic();
+            const p = scan(n, A[0], rg, 'MATCH');
+            push(n, { cap: p === null ? `No match, so MATCH returns ${disp(v)}.` : `MATCH returns the position: ${p}.`, chip: disp(v), bad: isErr(v) });
+            return;
+          }
+          case 'XLOOKUP': {
+            const f = rgOf(A[1]), b = rgOf(A[2]); if (!f || !b) return generic();
+            if (A[0].k !== 'val') visit(A[0]);
+            const p = scan(n, A[0], f, 'XLOOKUP');
+            if (p !== null) push(n, { cap: `Same position in ${addr(b)}: XLOOKUP returns ${disp(v)}.`, hl: [{ rg: b, cls: 'wr' }], seq: [{ cells: [cellsOf(b)[p - 1]], cls: 'wh', chip: disp(v) }], chip: disp(v) });
+            else push(n, { cap: `Nothing matched, so XLOOKUP returns ${disp(v)}.`, chip: disp(v), bad: isErr(v) });
+            return;
+          }
+          case 'VLOOKUP': {
+            const t = rgOf(A[1]); if (!t) return generic();
+            if (A[0].k !== 'val') visit(A[0]);
+            const p = scan(n, A[0], { r1: t.r1, r2: t.r2, c1: t.c1, c2: t.c1 }, 'VLOOKUP');
+            const col = ev(A[2]);
+            if (p !== null && typeof col === 'number' && col >= 1 && col <= t.c2 - t.c1 + 1) push(n, { cap: `Move across to column ${col} of the table on that row: VLOOKUP returns ${disp(v)}.`, hl: [{ rg: t, cls: 'wr' }], seq: [{ cells: [[t.r1 + p - 1, t.c1 + col - 1]], cls: 'wh', chip: disp(v) }], chip: disp(v) });
+            else push(n, { cap: `VLOOKUP returns ${disp(v)}.`, chip: disp(v), bad: isErr(v) });
+            return;
+          }
+          case 'INDEX': {
+            const rg = rgOf(A[0]); if (!rg) return generic();
+            for (let i = 1; i < A.length; i++) if (A[i].k !== 'val') visit(A[i]);
+            let r = ev(A[1]), c = A.length > 2 ? ev(A[2]) : null;
+            if (typeof r === 'number' && c === null) { if (rg.r1 === rg.r2) { c = r; r = 1; } else if (rg.c1 === rg.c2) c = 1; }
+            if (isErr(v) || typeof r !== 'number' || typeof c !== 'number') { push(n, { cap: `INDEX returns ${disp(v)}.`, chip: disp(v), bad: isErr(v) }); return; }
+            push(n, { cap: `INDEX counts into ${addr(rg)}: row ${Math.trunc(r)}, column ${Math.trunc(c)}. It returns ${disp(v)}.`, hl: [{ rg, cls: 'wr' }], seq: [{ cells: [[rg.r1 + Math.trunc(r) - 1, rg.c1 + Math.trunc(c) - 1]], cls: 'wh', chip: disp(v) }], chip: disp(v) });
+            return;
+          }
+        }
+        generic();
+      }
+      visit(tree);
+      const out = ev(tree);
+      push(tree, { cap: `The cell shows ${disp(out)}.`, chip: disp(out), final: true, bad: isErr(out) });
+      return steps;
+    }
+
+    return { run, show, equal, isErr, clean, walk };
   })();
   const UNITS = [
     { name: 'Read the sheet', lessons: [0, 1, 2] },
@@ -1234,7 +1396,7 @@
     const body = `<span class="eyebrow">${esc(l.badge)}</span><h1 tabindex="-1" class="prompt">${esc(l.task)}</h1>
       ${l.note ? `<p class="label" style="margin:0">${esc(l.note)}</p>` : ''}
       ${l.sheetOpen ? sheetHTML(true) : ''}
-      <details class="hint"${reveal ? ' open' : ''}><summary>Hint</summary><p>${fmt(l.hint)}</p>${reveal}</details>${ans}${res}${fb && fb.kind === 'ok' && l.demo ? demoHTML(l.demo) : ''}`;
+      <details class="hint"${reveal ? ' open' : ''}><summary>Hint</summary><p>${fmt(l.hint)}</p>${reveal}</details>${ans}${res}${fb && fb.kind === 'ok' && l.demo ? demoHTML(l.demo) : ''}${fb && fb.kind === 'ok' && W && W.lesson === ui.lesson ? wkShell() : ''}`;
     let dock, cls = '';
     if (!fb) dock = `<button class="soft" data-act="explain">Explain it to me</button>${dockGo('Check', 'check', ' id="checkBtn"')}`;
     else if (fb.kind === 'ok') { cls = 'ok fb'; dock = `<div class="fbrow">${face('smile', 44)}<p class="fbt"><b>Correct</b>${fmt(fb.msg)}</p></div><p class="whyl">Why it matters: ${fmt(l.why)}</p><button class="cont" data-act="next">Continue</button>`; }
@@ -1350,6 +1512,7 @@
     pal.innerHTML = `${FLAVORS.map(x => `<button class="dot" data-act="flavor" data-f="${x.id}" aria-label="${x.name}" aria-pressed="${x.id === f.id}"><span style="background:linear-gradient(160deg,${x.a},${x.b})"></span></button>`).join('')}<span class="fname">${esc(f.name)}</span><button class="xbtn" data-act="lights" aria-label="Dark mode" aria-pressed="${theme.mode === 'dark'}">${theme.mode === 'dark' ? IC.sun : IC.moon}</button>`;
     pal.hidden = !ui.paletteOpen;
     if (ui.screen === 'glossary') filterGlossary();
+    if (W && $('wk')) wkPaint();
   }
   function go(s, opt) {
     opt = opt || {};
@@ -1362,7 +1525,7 @@
   }
   function openLesson(i) {
     if (!isOpen(i)) return;
-    ui.lesson = i; ui.misses = 0; ui.pick = null; ui.draft = ''; ui.fb = null; ui.lastRes = null; ui.attemptNo = 0; ui.lessonSecs = 0; stopTimer();
+    W = null; ui.lesson = i; ui.misses = 0; ui.pick = null; ui.draft = ''; ui.fb = null; ui.lastRes = null; ui.attemptNo = 0; ui.lessonSecs = 0; stopTimer();
     ui.order = lessons[i].options ? shuffle(lessons[i].options) : [];
     const l = lessons[i];
     ui.blkOrder = l.tiles ? shuffle(l.tiles.map((t, k) => k)) : []; ui.blk = []; ui.fillv = [];
@@ -1382,8 +1545,147 @@
     window.gtag('event', name, Object.assign(data, extra));
   }
 
+  /* ── Watch it work (v1.20.0): a step-by-step animation after each right answer ──
+     A step = { cap, f (formula text), fx [[from,to,'on'|'dim']], hl [{rg,cls}], seq [{cells,cls,chip,set,add,keep,cells2,cls2}], chip, final, bad }.
+     Formula lessons trace the learner's own formula (XL.walk); the other lessons use a short scene below. */
+  let W = null;
+  const R = (r1, c1, r2, c2) => ({ r1, c1, r2, c2 });
+  const regionTotals = () => { const m = new Map(); SHEET.slice(1).forEach((row, k) => { if (!m.has(row[1])) m.set(row[1], { rows: [], sum: 0 }); const o = m.get(row[1]); o.rows.push(k + 2); o.sum += row[3]; }); return [...m]; };
+  const SCENES = {
+    0: () => ({ grid: SHEET, steps: [
+      { cap: 'Row 1 holds the column names. Each column holds one kind of fact.', hl: [{ rg: R(1, 1, 1, 5), cls: 'wr' }] },
+      { cap: 'Calls counts effort and Region says where. Neither is an amount of money.', hl: [{ rg: R(1, 2, 9, 3), cls: 'wm' }] },
+      { cap: 'Revenue is measured in money, so it tells Srbina what each lead is worth.', hl: [{ rg: R(1, 4, 9, 4), cls: 'wh' }], chip: 'Revenue', final: true }] }),
+    1: () => ({ grid: SHEET, steps: [
+      { cap: 'Find the column letter first. Revenue sits in column D.', hl: [{ rg: R(1, 4, 9, 4), cls: 'wr' }], chip: 'Column D' },
+      { cap: 'Then the row number. BluePeak is on row 3.', hl: [{ rg: R(3, 1, 3, 5), cls: 'wr' }], chip: 'Row 3' },
+      { cap: `Where column D and row 3 cross is D3. Its value is ${SHEET[2][3]}.`, hl: [{ rg: R(3, 4, 3, 4), cls: 'wh' }], chip: 'D3', final: true }] }),
+    2: () => ({ grid: [['Entry', 'Excel stores it as'], [1200, ''], ['twelve hundred', ''], ['N/A', '']], steps: [
+      { cap: 'Digits only: Excel stores 1200 as a number. Numbers sit on the right side of a cell.', seq: [{ cells: [[2, 1], [2, 2]], cls: 'wh', set: { '2,2': 'Number' }, chip: '1200 is a number' }], chip: '1200 is a number' },
+      { cap: 'Words are text, even when they describe an amount. N/A is text too.', seq: [{ cells: [[3, 1], [3, 2]], cls: 'wm', set: { '3,2': 'Text' }, chip: 'Text' }, { cells: [[4, 1], [4, 2]], cls: 'wm', set: { '4,2': 'Text' }, chip: 'Text' }], chip: 'Text' },
+      { cap: 'SUM and AVERAGE can use the number. They skip the text.', chip: 'Only 1200 counts', final: true }] }),
+    8: () => { const rt = regionTotals(), gi = Object.fromEntries(rt.map(([n], k) => [n, k])); return { grid: SHEET, panel: 'table', head: ['Region', 'Sum of Revenue'], steps: [
+      { cap: 'A PivotTable groups the rows by Region.', seq: SHEET.slice(1).map((row, k) => ({ cells: [[k + 2, 2]], cls: 'g' + gi[row[1]], keep: true })), chip: 'Grouped by Region' },
+      { cap: 'Then it adds up Revenue inside each group.', seq: rt.map(([n, o]) => ({ cells: o.rows.map(r => [r, 4]), cls: 'g' + gi[n], keep: true, add: { label: n, val: o.sum }, chip: `${n}: ${o.sum}` })), chip: 'One total per Region' },
+      { cap: 'Region goes to Rows and Revenue to Values. When new rows arrive, refresh and the totals update.', chip: 'No formula per region', final: true }] }; },
+    9: () => ({ grid: SHEET, steps: [
+      { cap: 'A search for "Sunfield" fails because cell A7 holds spaces on both sides of the name.', hl: [{ rg: R(7, 1, 7, 1), cls: 'wp' }] }]
+      .concat(XL.walk('=MATCH("Sunfield",A2:A9,0)', SHEET).filter(s => !s.final), XL.walk('=TRIM(A7)', SHEET)) }),
+    11: () => { const rt = regionTotals(); return { grid: SHEET, panel: 'bars', head: ['Total revenue by region'], max: Math.max(...rt.map(([, o]) => o.sum)), steps: [
+      { cap: 'Start with one total for each region.', seq: rt.map(([n, o]) => ({ cells: o.rows.map(r => [r, 4]), cls: 'wr', add: { label: n, val: o.sum }, chip: `${n}: ${o.sum}` })), chip: 'Three totals' },
+      { cap: 'Bars start from the same baseline, so you compare lengths at a glance.', chip: 'Compare lengths' },
+      { cap: 'A line suggests change over time, and a pie gets crowded with many slices. Regions are separate categories, so bars fit.', chip: 'Bar chart', final: true }] }; },
+    13: raw => { const seq = []; let best = 0, bi = 0; SHEET.slice(1).forEach((row, k) => { const r = k + 2, nb = row[3] > best; const e = { cells: [[r, 4]], cls: nb ? 'wh' : 'wm', chip: `Biggest so far: ${nb ? row[0] : SHEET[bi + 1][0]}, ${nb ? row[3] : best}` }; if (nb && best) { e.cells2 = [[bi + 2, 4]]; e.cls2 = 'wm'; } if (nb) { best = row[3]; bi = k; } seq.push(e); });
+      const top = SHEET[bi + 1], say2 = String(raw || '').trim().slice(0, 150);
+      return { grid: SHEET, steps: [
+        { cap: 'First find the top lead. Scan Revenue and keep the biggest so far.', hl: [{ rg: R(2, 4, 9, 4), cls: 'wr' }], seq, chip: `${top[0]}: ${top[3]}` },
+        { cap: `${top[0]} has the most revenue: ${top[3]}.`, hl: [{ rg: R(bi + 2, 1, bi + 2, 5), cls: 'wh' }], chip: `${top[0]}, ${top[3]}` },
+        { cap: 'A full answer names the lead, gives the number and says what to do next.', chip: say2 ? '“' + say2 + '”' : 'Lead, number, action', final: true }] }; }
+  };
+  function buildWalk(i, raw) {
+    const l = lessons[i];
+    try {
+      if (l.mode === 'formula') { const s = XL.walk(raw, SHEET); return s && s.length ? { grid: SHEET, steps: s } : null; }
+      const f = SCENES[i]; return f ? f(raw) : null;
+    } catch (e) { return null; }
+  }
+  function wkMake(i, raw) {
+    const b = buildWalk(i, raw);
+    W = b && b.steps.length ? Object.assign({ lesson: i, i: 0, k: 0, paused: false, jump: false, done: false, token: 0, panel: null }, b) : null;
+  }
+  const wkGridHTML = g => `<table class="sheet grid" aria-hidden="true"><thead><tr><th class="coord"></th>${g[0].map((_, k) => `<th class="coord">${String.fromCharCode(65 + k)}</th>`).join('')}</tr></thead><tbody>${g.map((r, i) => `<tr><th class="coord">${i + 1}</th>${r.map((v, k) => i === 0 ? `<th>${cellHTML(v)}</th>` : `<td class="v${typeof v === 'number' ? ' n' : ''}" data-r="${i + 1}" data-c="${k + 1}">${cellHTML(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  function wkShell() {
+    return `<section class="card wk" id="wk" aria-label="Step-by-step walkthrough"><div class="wkhead"><span class="eyebrow">Watch it work</span><span class="label" id="wkstep"></span></div>
+      <div class="wkfx" id="wkfx" hidden><span aria-hidden="true">fx</span><code id="wkfxt"></code></div>
+      <div class="tw wkgrid">${wkGridHTML(W.grid)}</div>
+      <div class="wkpanel" id="wkpanel" hidden></div>
+      <div class="wkres" id="wkres"><span class="label">Result</span><b id="wkchip"></b></div>
+      <p class="wkcap" id="wkcap" aria-live="polite"></p>
+      <div class="wkctl"><button class="wkb" data-act="wkPause" id="wkp">Pause</button><button class="wkb" data-act="wkNext" id="wkn">Next step</button><button class="wkb" data-act="wkReplay" id="wkr">Replay</button></div>
+      <details class="wkread"><summary>Read the steps</summary><ol>${W.steps.map(s => `<li>${fmt(s.cap)}</li>`).join('')}</ol></details></section>`;
+  }
+  /* The picture at step i, after k of its cells have been revealed. */
+  function wkState() {
+    const w = W, st = w.steps[w.i], map = {}, over = {}, rows = []; let chip = '';
+    const apply = e => {
+      (e.cells || []).forEach(c => { map[c[0] + ',' + c[1]] = e.cls; });
+      (e.cells2 || []).forEach(c => { map[c[0] + ',' + c[1]] = e.cls2; });
+      if (e.set) Object.assign(over, e.set);
+      if (e.add) rows.push(e.add);
+      if (e.chip !== undefined) chip = e.chip;
+    };
+    for (let j = 0; j < w.i; j++) (w.steps[j].seq || []).forEach(e => { if (e.keep) apply(e); else if (e.add) rows.push(e.add); });
+    (st.hl || []).forEach(h => { for (let r = h.rg.r1; r <= h.rg.r2; r++) for (let c = h.rg.c1; c <= h.rg.c2; c++) map[r + ',' + c] = h.cls; });
+    chip = '';
+    const seq = st.seq || [];
+    seq.forEach((e, k) => { if (k < w.k) apply(e); });
+    if ((!seq.length || w.k >= seq.length) && st.chip !== undefined) chip = st.chip;
+    return { st, map, over, rows, chip };
+  }
+  function wkFx(f, spans) {
+    const pts = [...new Set([0, f.length].concat(...spans.map(s => [s[0], s[1]])))].sort((a, b) => a - b);
+    let out = '';
+    for (let k = 0; k < pts.length - 1; k++) { const a = pts[k], b = pts[k + 1], hit = spans.find(s => s[0] <= a && b <= s[1]), seg = esc(f.slice(a, b)); out += hit ? `<mark class="${hit[2]}">${seg}</mark>` : seg; }
+    return out;
+  }
+  function wkPaint() {
+    const w = W, el = $('wk'); if (!w || !el) return;
+    const { st, map, over, rows, chip } = wkState();
+    $('wkstep').textContent = `Step ${w.i + 1} of ${w.steps.length}`;
+    const fx = $('wkfx'); fx.hidden = !st.f; if (st.f) $('wkfxt').innerHTML = wkFx(st.f, st.fx || []);
+    el.querySelectorAll('td[data-r]').forEach(td => {
+      const key = td.dataset.r + ',' + td.dataset.c, cls = map[key] || '', base = 'v' + (td.classList.contains('n') ? ' n' : '');
+      if ((td.dataset.cls || '') !== cls) { td.className = base + (cls ? ' ' + cls : ''); td.dataset.cls = cls; }
+      const tx = key in over ? String(over[key]) : null;
+      if ((td.dataset.tx == null ? null : td.dataset.tx) !== tx) { td.dataset.tx = tx == null ? '' : tx; if (tx == null) delete td.dataset.tx; td.innerHTML = cellHTML(tx == null ? w.grid[td.dataset.r - 1][td.dataset.c - 1] : tx); }
+    });
+    const pn = $('wkpanel'); pn.hidden = !w.panel;
+    if (w.panel) {
+      const key = rows.length + '|' + w.panel;
+      if (pn.dataset.key !== key) {
+        const grew = rows.length > +(pn.dataset.n || 0); pn.dataset.key = key; pn.dataset.n = rows.length;
+        pn.innerHTML = w.panel === 'bars'
+          ? `<span class="label">${esc(w.head[0])}</span>` + rows.map((r, k) => `<div class="wkbar"><span>${esc(r.label)}</span><i style="width:${grew && k === rows.length - 1 ? 0 : Math.round(r.val / w.max * 100)}%" data-w="${Math.round(r.val / w.max * 100)}"></i><b>${r.val}</b></div>`).join('')
+          : `<table><thead><tr>${w.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.label)}</td><td>${r.val}</td></tr>`).join('')}</tbody></table>`;
+        if (grew && w.panel === 'bars') requestAnimationFrame(() => requestAnimationFrame(() => pn.querySelectorAll('i[data-w]').forEach(i => { i.style.width = i.dataset.w + '%'; })));
+      }
+    }
+    $('wkchip').textContent = chip || '…';
+    $('wkres').classList.toggle('bad', !!st.bad);
+    $('wkcap').innerHTML = fmt(st.cap);
+    $('wkp').textContent = w.paused ? 'Play' : 'Pause'; $('wkp').disabled = w.done;
+    $('wkn').disabled = w.done;
+    $('wkr').classList.toggle('main', w.done);
+  }
+  const wkSleep = (w, tok, ms) => new Promise(res => {
+    let t = 0;
+    const iv = setInterval(() => { if (W !== w || w.token !== tok || w.jump) { clearInterval(iv); res(); return; } if (!w.paused) t += 60; if (t >= ms) { clearInterval(iv); res(); } }, 60);
+  });
+  async function wkPlay(first) {
+    const w = W; if (!w) return;
+    const tok = ++w.token, calm = reduce();
+    w.i = 0; w.k = 0; w.done = false; w.jump = false; w.paused = calm;
+    wkPaint();
+    const card = $('wk'); if (first && card && card.scrollIntoView) { try { card.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); } catch (e) {} }
+    if (first) track('walk_start');
+    const alive = () => W === w && w.token === tok && $('wk');
+    for (let i = 0; i < w.steps.length; i++) {
+      w.i = i; w.k = 0; wkPaint();
+      const st = w.steps[i], n = (st.seq || []).length;
+      if (calm) { w.k = n; wkPaint(); }
+      else for (let k = 1; k <= n; k++) {
+        await wkSleep(w, tok, 380); if (!alive()) return;
+        if (w.jump) { w.k = n; wkPaint(); break; }
+        w.k = k; wkPaint();
+      }
+      if (!w.jump) { await wkSleep(w, tok, st.final ? 1800 : 1300 + 26 * st.cap.length); if (!alive()) return; }
+      w.jump = false;
+    }
+    w.done = true; wkPaint();
+  }
+
   /* ── Grading ── */
-  function solved() {
+  function solved(raw) {
     const i = ui.lesson, l = lessons[i], fresh = !save.done.includes(i);
     logAttempt(true);
     const firstTry = ui.misses === 0 && !ui.missed.has(i);
@@ -1400,7 +1702,8 @@
     persist(); stopTimer();
     track('lesson_complete', { is_replay: !fresh });
     ui.fb = { kind: 'ok', msg: note + l.success };
-    render(); focusSel('#dock .cont');
+    wkMake(i, raw);
+    render(); focusSel('#dock .cont'); wkPlay(true);
     confetti(fresh && note ? 60 : 28);
     say('Correct. ' + note + l.success);
   }
@@ -1439,13 +1742,13 @@
     if (ui.fb) return;
     if (l.mode === 'buttons') {
       if (!ui.pick) { say('Pick an answer first.'); return; }
-      return ui.pick === l.answer ? solved() : missed(l.fail);
+      return ui.pick === l.answer ? solved(ui.pick) : missed(l.fail);
     }
     const raw = builtFormula(l);
     if (l.mode !== 'formula' || ans.mode === 'type') ui.draft = raw;
     if (l.mode === 'formula' && ans.mode === 'fill' && l.fillParts.some((t, k) => k % 2 && !(ui.fillv[(k - 1) / 2] || '').trim())) { say('Fill every blank first.'); focusAnswer(); return; }
     if (!raw) { say(l.mode !== 'formula' ? 'Write your sentence first.' : ans.mode === 'blocks' ? 'Tap tiles to build the formula first.' : 'Type a formula first.'); focusAnswer(); return; }
-    if (l.mode === 'text') return l.validate(raw) ? solved() : missed(l.fail);
+    if (l.mode === 'text') return l.validate(raw) ? solved(raw) : missed(l.fail);
     const r = gradeFormula(l, raw);
     /* Blocks: a placed decoy tile explains its own slip (the missing-= nudge still comes first). */
     if (!r.ok && ans.mode === 'blocks' && raw.startsWith('=')) {
@@ -1454,9 +1757,9 @@
     }
     ui.lastRes = r.shown;
     if (r.shown !== null) say('Your formula returns ' + r.shown);
-    if (r.ok) solved(); else missed(r.msg);
+    if (r.ok) solved(raw); else missed(r.msg);
     /* Keep the result line visible above the feedback panel. */
-    const line = $('result'); if (line && line.scrollIntoView) line.scrollIntoView({ block: 'center' });
+    const line = $('result'); if (line && line.scrollIntoView && !W) line.scrollIntoView({ block: 'center' });
   }
 
   /* ── Effects ── */
@@ -1495,7 +1798,7 @@
       case 'glossary': ui.back = 'home'; ui.gOpen = null; ui.gq = ''; go('glossary'); break;
       case 'explain': ui.back = ui.screen; if (ui.screen === 'question') ui.draft = (($('q') || {}).value) || ui.draft; ui.gOpen = L().prereq; ui.gq = ''; go('glossary'); break;
       case 'back': go(ui.back && ui.screen === 'glossary' ? ui.back : 'home'); break;
-      case 'quit': ui.fb = null; stopTimer(); go('home'); break;
+      case 'quit': ui.fb = null; W = null; stopTimer(); go('home'); break;
       case 'continue': { const n = nextIdx(); if (n < 0) { ui.back = 'home'; go('done'); } else openLesson(n); break; }
       case 'open': openLesson(+el.dataset.i); break;
       case 'start': go('question'); startTimer(); track('lesson_start'); break;
@@ -1523,6 +1826,9 @@
         break;
       }
       case 'key': insertKey(el.dataset.k); break;
+      case 'wkPause': if (W) { W.paused = !W.paused; wkPaint(); } break;
+      case 'wkNext': if (W && !W.done) { W.jump = true; } break;
+      case 'wkReplay': wkPlay(false); break;
       case 'next': if (ui.lesson >= lessons.length - 1) { ui.back = 'home'; go('done'); confetti(80); } else openLesson(ui.lesson + 1); break;
       case 'toggleAll': { ui.allOpen = !ui.allOpen; $('allList').hidden = !ui.allOpen; el.setAttribute('aria-expanded', String(ui.allOpen)); break; }
       case 'toggleMore': { ui.moreOpen = !ui.moreOpen; $('moreList').hidden = !ui.moreOpen; el.setAttribute('aria-expanded', String(ui.moreOpen)); break; }
@@ -1565,7 +1871,7 @@
   /* ── Start ── */
   applyLook();
   render();
-  window.__excelSprint = { VERSION, STORY, UNITS, lessons, glossary, SHEET, XL, KEY, THEME_KEY, OLD_THEME_KEY, ui, get save() { return save; }, get ans() { return ans; }, ANS_KEY, builtFormula, gradeFormula, nextIdx, T };
+  window.__excelSprint = { VERSION, STORY, UNITS, lessons, glossary, SHEET, XL, KEY, THEME_KEY, OLD_THEME_KEY, ui, get save() { return save; }, get ans() { return ans; }, ANS_KEY, builtFormula, gradeFormula, nextIdx, T, buildWalk, get W() { return W; } };
 })();
 </script>
 <script>
