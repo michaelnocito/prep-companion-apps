@@ -6,6 +6,19 @@ restructures or breaking changes.
 
 ---
 
+## [1.21.0] — 2026-12-08 — Excel Sprint: Ask for help
+- New "Ask for help" card on every question screen. It builds one prompt from
+  the lesson, the question, the practice sheet, your answer so far and (if you
+  tapped it) the Watch it work step you are stuck on, then copies it and opens
+  Claude or ChatGPT with it filled in, or copies it for Gemini. Four quick
+  questions: explain this step, mock scenario, use at work, I'm stuck.
+- "I'm stuck on this step" button under Watch it work pauses the walkthrough
+  and aims the question at that step.
+- No key, no server, no account in the app: the learner's own AI account does
+  the answering. The page sends nothing; analytics records only which button
+  was tapped, never the question text.
+- Prototype for the other three apps. Not tested on a real iPhone.
+
 ## [1.20.0] — 2026-12-08 — Excel Sprint: Watch it work
 - After every right answer, a "Watch it work" card walks through the answer
   step by step on a small sheet: the formula bar lights the part being worked,
