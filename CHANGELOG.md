@@ -6,6 +6,24 @@ restructures or breaking changes.
 
 ---
 
+## [1.22.0] — 2026-12-08 — Excel Sprint: one screen per lesson
+- The lesson intro screen is gone. Each lesson opens straight on the question,
+  with a collapsed "Quick refresher" (short story, example, coach tip, link to
+  ask Claude, ChatGPT or Gemini for more). It starts open only for a learner's
+  very first lesson.
+- The question now stays pinned at the top while you scroll, so you never have
+  to scroll back up to remember what to do.
+- After a right answer the page shows one line with your answer, then the
+  Watch it work card, scrolled just under the pinned question. The sample
+  sheet is not shown twice any more, and the Correct bar at the bottom is
+  short so it no longer covers the table. The explanation and "why it matters"
+  moved under the animation.
+- Watch it work now highlights the cell you asked for: lookups (XLOOKUP,
+  VLOOKUP, INDEX) shade the matching row and then mark the answer cell in
+  green; SUM, AVERAGE and COUNTIF keep the cells they used lit on the last
+  step; lesson 2 marks D3.
+- Not tested on a real iPhone.
+
 ## [1.21.0] — 2026-12-08 — Excel Sprint: Ask for help
 - New "Ask for help" card on every question screen. It builds one prompt from
   the lesson, the question, the practice sheet, your answer so far and (if you
