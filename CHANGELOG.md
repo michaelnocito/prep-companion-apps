@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [1.22.2] — 2026-12-10 — Excel Sprint: footer shows the current version
+- The footer line said v1.20.0 while the app was on 1.22.1. It now reads the
+  app's own version number, so the two always match.
+
 ## [1.22.1] — 2026-12-08 — Excel Sprint: pinned question fits its text
 - The pinned question no longer adds the phone's top-edge padding, which left
   a big blank gap above it. Its box is now snug around the text, and short
