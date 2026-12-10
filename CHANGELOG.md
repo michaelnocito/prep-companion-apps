@@ -6,6 +6,11 @@ restructures or breaking changes.
 
 ---
 
+## [1.22.1] — 2026-12-08 — Excel Sprint: pinned question fits its text
+- The pinned question no longer adds the phone's top-edge padding, which left
+  a big blank gap above it. Its box is now snug around the text, and short
+  questions use the larger 22px size (long ones, over 70 characters, use 19px).
+
 ## [1.22.0] — 2026-12-08 — Excel Sprint: one screen per lesson
 - The lesson intro screen is gone. Each lesson opens straight on the question,
   with a collapsed "Quick refresher" (short story, example, coach tip, link to
