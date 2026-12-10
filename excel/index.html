@@ -446,7 +446,7 @@
   <main id="screen" tabindex="-1"><noscript><p>This game needs JavaScript turned on.</p></noscript></main>
   <div class="dock" id="dock"></div>
 </div>
-<script>window.SITE_NAV = {crumb:['All sprints','../','Excel Sprint'],links:[['All sprints','../']],ver:'1.20.0'};</script>
+<script>window.SITE_NAV = {crumb:['All sprints','../','Excel Sprint'],links:[['All sprints','../']],ver:'1.22.2'};</script>
 <script>
 /* site-standards v01 (2026-11-30): breadcrumb, site footer with Privacy choices, dock height for scroll padding.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], ver:'x'} before this runs. */
@@ -495,7 +495,9 @@
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.22.1';
+  const VERSION = '1.22.2';
+  /* The site footer reads its version from here, so it can't fall behind again. */
+  if (window.SITE_NAV) window.SITE_NAV.ver = VERSION;
   const KEY = 'excelSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'excelSprint.theme.v1';
