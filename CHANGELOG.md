@@ -6,6 +6,13 @@ restructures or breaking changes.
 
 ---
 
+## [2.0.0] — 2026-12-14 — Analyst Sprint retired
+- The Sprint home page and the Excel, SQL and Tableau Sprints move to `99_Archive/`
+  (marked `noindex`, otherwise unchanged).
+- Their old addresses now redirect: Excel and SQL to the matching Skill by Skill
+  kit, the home page and Tableau to the Skill by Skill home.
+- Decision 1A from the Skill by Skill roadmap (Dec 13, 2026).
+
 ## [1.22.2] — 2026-12-10 — Excel Sprint: footer shows the current version
 - The footer line said v1.20.0 while the app was on 1.22.1. It now reads the
   app's own version number, so the two always match.

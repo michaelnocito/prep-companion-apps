@@ -1,5 +1,9 @@
 # Roadmap — Analyst Sprint
 
+> **Closed 2026-12-14.** The Sprints are retired (Skill by Skill decision 1A, Dec 13, 2026):
+> Excel and SQL fold into the kits, the home page and the Tableau Sprint are archived.
+> Open items below are kept for the record only.
+
 ## Vision principles
 
 1. **One screen, one task.** The focused single-column layout is the
