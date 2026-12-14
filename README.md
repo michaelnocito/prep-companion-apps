@@ -1,3 +1,21 @@
+# Analyst Sprint (retired)
+
+**Retired on December 14, 2026.** The Excel and SQL Sprints are now part of the
+Skill by Skill kits, and the Sprint home page and the Tableau Sprint are archived.
+
+| Old address | Now goes to |
+|---|---|
+| `/prep-companion-apps/` (Sprint home) | [Skill by Skill](https://michaelnocito.github.io/analyst-prep-kit/) |
+| `/prep-companion-apps/excel/` | [Skill by Skill Excel kit](https://michaelnocito.github.io/analyst-prep-kit/excel/) |
+| `/prep-companion-apps/sql/` | [Skill by Skill SQL kit](https://michaelnocito.github.io/analyst-prep-kit/sql/) |
+| `/prep-companion-apps/tableau/` | [Skill by Skill](https://michaelnocito.github.io/analyst-prep-kit/) |
+
+The last versions of all four pages are kept, unchanged apart from a `noindex`
+tag, in `99_Archive/` (same folder layout, so their links to each other still work).
+Nothing was deleted.
+
+---
+
 # Analyst Sprint
 
 **Learn data-analyst skills by playing — coach Srbina from sales rep to analyst, one small task at a time.**

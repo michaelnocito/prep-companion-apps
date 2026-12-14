@@ -1,4 +1,8 @@
-# Dev guide — Analyst Sprint
+# Dev guide — Analyst Sprint (retired 2026-12-14)
+
+> **Retired.** The root, `excel/`, `sql/` and `tableau/` pages are redirect stubs to the
+> Skill by Skill kits (analyst-prep-kit). The last game builds live in `99_Archive/`.
+> Make no new game changes here; Excel and SQL work happens in the kits.
 
 Free browser games teaching data-analyst skills, live at
 **https://michaelnocito.github.io/prep-companion-apps/** (GitHub Pages, static,
