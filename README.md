@@ -1,18 +1,17 @@
-# Analyst Sprint (retired)
+# Sprint games
 
-**Retired on December 14, 2026.** The Excel and SQL Sprints are now part of the
-Skill by Skill kits, and the Sprint home page and the Tableau Sprint are archived.
+**Revived on December 22, 2026.** The Sprint home page and the Excel, SQL and
+Tableau Sprints are live again at their own addresses, in the current Candy look,
+with links to the Skill by Skill kits and Michael's Gumroad products (never with a
+price). They were retired on December 14, 2026; that build is still kept in
+`99_Archive/`.
 
-| Old address | Now goes to |
+| Page | Address |
 |---|---|
-| `/prep-companion-apps/` (Sprint home) | [Skill by Skill](https://michaelnocito.github.io/analyst-prep-kit/) |
-| `/prep-companion-apps/excel/` | [Skill by Skill Excel kit](https://michaelnocito.github.io/analyst-prep-kit/excel/) |
-| `/prep-companion-apps/sql/` | [Skill by Skill SQL kit](https://michaelnocito.github.io/analyst-prep-kit/sql/) |
-| `/prep-companion-apps/tableau/` | [Skill by Skill](https://michaelnocito.github.io/analyst-prep-kit/) |
-
-The last versions of all four pages are kept, unchanged apart from a `noindex`
-tag, in `99_Archive/` (same folder layout, so their links to each other still work).
-Nothing was deleted.
+| Sprint games home | https://michaelnocito.github.io/prep-companion-apps/ |
+| Excel Sprint (Part 1) | https://michaelnocito.github.io/prep-companion-apps/excel/ |
+| SQL Sprint (Part 2) | https://michaelnocito.github.io/prep-companion-apps/sql/ |
+| Tableau Sprint (Part 3) | https://michaelnocito.github.io/prep-companion-apps/tableau/ |
 
 ---
 

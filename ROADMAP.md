@@ -1,8 +1,7 @@
-# Roadmap — Analyst Sprint
+# Roadmap — Sprint games
 
-> **Closed 2026-12-14.** The Sprints are retired (Skill by Skill decision 1A, Dec 13, 2026):
-> Excel and SQL fold into the kits, the home page and the Tableau Sprint are archived.
-> Open items below are kept for the record only.
+> **Reopened 2026-12-22.** The Sprints were retired on Dec 14 and revived on Dec 22
+> (home, Excel, SQL, Tableau). Python and Stats Sprints are not planned for now.
 
 ## Vision principles
 

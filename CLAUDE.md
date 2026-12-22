@@ -1,8 +1,10 @@
-# Dev guide — Analyst Sprint (retired 2026-12-14)
+# Dev guide — Sprint games (revived 2026-12-22)
 
-> **Retired.** The root, `excel/`, `sql/` and `tableau/` pages are redirect stubs to the
-> Skill by Skill kits (analyst-prep-kit). The last game builds live in `99_Archive/`.
-> Make no new game changes here; Excel and SQL work happens in the kits.
+> **Revived 2026-12-22.** The root, `excel/`, `sql/` and `tableau/` pages are live games
+> again (retired Dec 14, revived Dec 22 after the traffic review). `99_Archive/` keeps
+> the Dec 13 builds. Visible text never says "analyst" or "free"; Gumroad links name the
+> product, never a price. Desktop rules live in the `/* desktop layout v01 */` CSS block,
+> the soft modern look in the `soft-modern` block (analyst-prep-kit/tools/soft-modern/apply.py).
 
 Free browser games teaching data-analyst skills, live at
 **https://michaelnocito.github.io/prep-companion-apps/** (GitHub Pages, static,
