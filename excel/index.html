@@ -457,7 +457,7 @@
   .mast .pill[data-act="glossary"]{margin-left:auto}
   .mast .hdcta{order:4;margin-left:auto;flex:none;min-height:48px;padding:0 26px;font-size:15px;white-space:nowrap}
   .mast .pill[data-act="glossary"]~.hdcta{margin-left:0}
-  .mast #apkAcct{order:5}
+  .mast #apkAcct{order:5;margin-left:0}
   .deskonly{display:inline-flex}
   main{padding:18px 8px 32px}
   .dock{width:min(760px,100%);margin:0 auto 16px;border-radius:26px;bottom:16px;box-shadow:0 6px 24px rgba(20,50,80,.16)}
@@ -475,13 +475,15 @@
   body[data-screen="home"] .hero .chip{height:32px;padding:0 14px;font-size:14px;background:var(--card);color:var(--tdeep)}
   body[data-screen="home"] .hero .chip.unit{background:color-mix(in srgb,var(--card) 18%,transparent);color:var(--card)}
   body[data-screen="home"] .hero .arrow{position:absolute;right:28px;bottom:26px;width:72px;height:72px;background:var(--card);color:var(--tdeep);box-shadow:none}
-  body[data-screen="home"] main>.card.raised{grid-column:span 4}
+  body[data-screen="home"] main>.card.raised:not(.hero){grid-column:span 4}
   body[data-screen="home"] main>.gofar{order:1}
   body[data-screen="home"] main>.sitefoot,body[data-screen="hub"] main>.sitefoot{order:2}
-  body[data-screen="home"] main>.card.raised:has(.units:not([hidden])),body[data-screen="home"] main>.card.raised:has(.rowbody:not([hidden])){grid-column:1/-1}
+  body[data-screen="home"] main>.card.raised:not(.hero):has(.units:not([hidden])),body[data-screen="home"] main>.card.raised:not(.hero):has(.rowbody:not([hidden])){grid-column:1/-1}
   body[data-screen="hub"] main>.sprints{grid-column:1/7;grid-row:1}
   body[data-screen="hub"] .sprint.hero{background:var(--tdeep);color:var(--card);border-color:transparent}
   body[data-screen="hub"] .sprint.hero *{color:inherit}
+  body[data-screen="hub"] .sprint.hero .hchip{background:var(--card);color:var(--tdeep)}
+  body[data-screen="hub"] .sprint.hero .hchip.unit{background:color-mix(in srgb,var(--card) 18%,transparent);color:var(--card)}
   body[data-screen="hub"] main>details.card{grid-column:span 6}
   body[data-screen="hub"] main>details.card[open]{grid-column:1/-1}
   .gofar{background:var(--tile);border-radius:28px;padding:26px 24px;gap:14px}
