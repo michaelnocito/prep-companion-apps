@@ -1,10 +1,28 @@
-# Changelog — Analyst Sprint
+# Changelog — Sprint games
 
 All notable changes to the Analyst Sprint games. Versioning: PATCH for
 bug/content-only fixes, MINOR for visible UX changes, MAJOR for
 restructures or breaking changes.
 
 ---
+
+## [3.0.0] — 2026-12-22 — Sprint games revived
+- The Sprint home page and the Excel, SQL and Tableau Sprints are back at their own
+  addresses (`/prep-companion-apps/`, `excel/`, `sql/`, `tableau/`), restored from the
+  Dec 13 builds in `99_Archive/`. Michael's call after the traffic review: the Sprint
+  was one of the most-read pages, mostly from ChatGPT readers.
+- Current look: soft modern Candy (Figtree, flat cards, color picker closed until tapped)
+  and a desktop layout at 1024px and wider. Phones keep the same single column.
+- No "analyst" or "free" wording in names, headings or lesson text. Brand is
+  "Sprint games"; the games are Excel Sprint, SQL Sprint and Tableau Sprint.
+- Links: every page links to its Skill by Skill kit, and a "Go further" band links
+  Gumroad products by name (no prices), tagged `utm_source=sprint`.
+- Footer and breadcrumb now come from the current Skill by Skill site script.
+- Lesson "Go deeper" links open the kit's home (the old `#lesson-N` anchors no longer
+  open a lesson in the kits).
+- `noindex` removed, canonicals point to each page, and `tools/check-no-prices.js`
+  updated to the Skill by Skill version (also flags "free" claims).
+- Page versions: home 1.20.0, Excel 1.23.0, SQL 1.20.0, Tableau 1.20.0.
 
 ## [2.0.0] — 2026-12-14 — Analyst Sprint retired
 - The Sprint home page and the Excel, SQL and Tableau Sprints move to `99_Archive/`
