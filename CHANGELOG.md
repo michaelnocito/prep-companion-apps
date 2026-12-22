@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [3.0.1] — 2026-12-22 — New share pictures
+- New link-preview pictures (`social/*_v02.png`) made from the revived pages, with no
+  "Analyst" or "Free" wording. The Dec 13 pictures moved to `99_Archive/social/`.
+
 ## [3.0.0] — 2026-12-22 — Sprint games revived
 - The Sprint home page and the Excel, SQL and Tableau Sprints are back at their own
   addresses (`/prep-companion-apps/`, `excel/`, `sql/`, `tableau/`), restored from the
