@@ -6,6 +6,14 @@ restructures or breaking changes.
 
 ---
 
+## [3.3.0] - 2026-12-24 - Global polish
+- SQL and Tableau lessons open on their question, like the Excel Sprint and the kits. "How it works" sits above it, and the worked example is under "Show an example".
+- One 3D picture per unit replaces the flat drawings, and Home rows use 3D pictures too.
+- Progress shows lessons done and first tries. The made-up "ready" and "confidence" percentages are gone.
+- Links to retired kits are gone. The Tableau Sprint links to the Tableau dashboard guide.
+- The extra "Explain more with Claude" button in the Excel Sprint is gone; "Ask for help" does the same job.
+- The old archived pages lead to the hub. Saved progress, keys and lessons are unchanged.
+
 ## [3.2.1] — 2026-12-24 — Footer versions match
 - The footer on the hub and the three Sprints shows the same version as the About row.
 

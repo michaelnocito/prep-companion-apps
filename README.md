@@ -1,86 +1,53 @@
 # Sprint games
 
-**Revived on December 22, 2026.** The Sprint home page and the Excel, SQL and
-Tableau Sprints are live again at their own addresses, in the current Candy look,
-with links to the Skill by Skill kits and Michael's Gumroad products (never with a
-price). They were retired on December 14, 2026; that build is still kept in
-`99_Archive/`.
+**Practice Excel, SQL and Tableau one small task at a time.** Three browser games with one
+story: you coach Srbina, a sales rep, as her lead list grows from a spreadsheet to a database
+to a chart the room can read. Each game has 14 short lessons.
 
-| Page | Address |
-|---|---|
-| Sprint games home | https://michaelnocito.github.io/prep-companion-apps/ |
-| Excel Sprint (Part 1) | https://michaelnocito.github.io/prep-companion-apps/excel/ |
-| SQL Sprint (Part 2) | https://michaelnocito.github.io/prep-companion-apps/sql/ |
-| Tableau Sprint (Part 3) | https://michaelnocito.github.io/prep-companion-apps/tableau/ |
-
----
-
-# Analyst Sprint
-
-**Learn data-analyst skills by playing — coach Srbina from sales rep to analyst, one small task at a time.**
-
-A family of free, browser-based games for people starting out in data analytics. Each sprint is 14 bite-size lessons in one skill, with a story that carries from game to game. No install. No account. Just open it and play.
-
-→ **[Play live](https://michaelnocito.github.io/prep-companion-apps/)**
-
-| Sprint | Story | Play |
+| Page | Story | Address |
 |---|---|---|
-| **Excel Analyst Sprint** | Part 1 — Srbina has a spreadsheet, a list of leads, and a big conversation coming up | [Play →](https://michaelnocito.github.io/prep-companion-apps/excel/) |
-| **SQL Analyst Sprint** | Part 2 — the lead data outgrew the spreadsheet and moved to a real database | [Play →](https://michaelnocito.github.io/prep-companion-apps/sql/) |
-| **Tableau Analyst Sprint** | Part 3 — the numbers are right, but the room can't read a result grid; make the data seen | [Play →](https://michaelnocito.github.io/prep-companion-apps/tableau/) |
-| Python · Stats | Coming next | — |
-
----
+| Sprint games home | Picks up where you left off | https://michaelnocito.github.io/prep-companion-apps/ |
+| Excel Sprint (Part 1) | A lead sheet and a big conversation coming up | https://michaelnocito.github.io/prep-companion-apps/excel/ |
+| SQL Sprint (Part 2) | The leads outgrew the sheet and moved to a database | https://michaelnocito.github.io/prep-companion-apps/sql/ |
+| Tableau Sprint (Part 3) | The numbers are right, now show the room | https://michaelnocito.github.io/prep-companion-apps/tableau/ |
 
 ## How it works
 
-- Open a sprint in any browser
-- Read the one task on screen — one screen, one task, zero clutter
-- Type a real formula, run a real SQL query (queries actually run, against an in-browser SQLite database powered by [sql.js](https://sql.js.org/)), or place fields on Tableau-style shelves to build a real chart
-- Get instant feedback, earn achievements, build a 🔥 first-try streak
-- Stuck? Tap **Explain it to me** for a plain-language breakdown
+- Open a sprint in any browser. Nothing to install.
+- Each lesson opens on its question, with the idea in two short lines above it. A worked
+  example is one tap away where a lesson has one.
+- Type a real formula, run a real SQL query (it runs in your browser on
+  [sql.js](https://sql.js.org/)), or place fields on Tableau-style shelves to build a chart.
+- Instant feedback says what to look at next. Tap **Explain it to me** for more help.
+- Progress is saved in your browser: lessons done and first-try answers.
 
-Every lesson says why it matters on the job.
+## Go deeper
 
----
+These links go to [Skill by Skill](https://michaelnocito.github.io/analyst-prep-kit/):
 
-## Part of the Analyst Prep Kit family
-
-Each sprint mirrors a kit in the **[Analyst Prep Kit](https://michaelnocito.github.io/analyst-prep-kit/)**, unit for unit, and every lesson links to its matching prep-kit lesson for going deeper:
-
-- Excel Analyst Sprint ↔ [Excel Prep Kit](https://michaelnocito.github.io/analyst-prep-kit/excel/)
-- SQL Analyst Sprint ↔ [SQL Prep Kit](https://michaelnocito.github.io/analyst-prep-kit/sql/)
-- Tableau Analyst Sprint ↔ [Tableau Prep Kit](https://michaelnocito.github.io/analyst-prep-kit/tableau/)
-
-The sprints are the warm-up; the prep kit is the full course — Excel, SQL, Python, Tableau, Power BI, Stats, Chart Literacy, Forecasting, Interview prep, a week-1 job simulator, and a cross-subject final exam. All free, all in the browser.
-
----
+- Excel Sprint: [Excel kit](https://michaelnocito.github.io/analyst-prep-kit/excel/), 78 short lessons
+- SQL Sprint: [SQL kit](https://michaelnocito.github.io/analyst-prep-kit/sql/), 78 short lessons, and the
+  [SQL Drill](https://michaelnocito.github.io/analyst-prep-kit/drill/)
+- Tableau Sprint: [Build a Tableau dashboard](https://michaelnocito.github.io/analyst-prep-kit/guides/build-a-tableau-dashboard/), a guide
 
 ## Repo layout
 
 ```
 prep-companion-apps/
-  index.html             ← hub page: next sprint, progress, links
-  excel/index.html       ← Excel Analyst Sprint (self-contained, no build step)
-  sql/index.html         ← SQL Analyst Sprint (self-contained, sql.js via CDN)
-  tableau/index.html     ← Tableau Analyst Sprint (self-contained, tap-to-shelf viz builder)
-  tools/check-syntax.js  ← dev check: node tools/check-syntax.js
-  CHANGELOG.md           ← what shipped
-  ROADMAP.md             ← what's next
+  index.html             home page: next sprint, progress, links
+  excel/index.html       Excel Sprint
+  sql/index.html         SQL Sprint (sql.js from a CDN)
+  tableau/index.html     Tableau Sprint
+  social/                link preview pictures
+  tools/                 checks: node tools/check-syntax.js, node tools/check-no-prices.js
+  99_Archive/            old addresses, now redirects to the home page
+  CHANGELOG.md           what shipped
 ```
 
-Each game is a single self-contained `index.html` — CSS, JS, and content inline. Adding a new sprint means adding one new folder.
+Each game is one self-contained `index.html`, with no build step.
 
----
+## Feedback
 
-## Beta — feedback genuinely welcome
+Something unclear or wrong? [Open an issue](https://github.com/michaelnocito/prep-companion-apps/issues).
 
-This is a beta. It works, it's playable, and it's already teaching things — but there's more to build.
-
-If you play it and something feels off, too hard, too easy, unclear, or missing — **open an issue or drop a comment.** I'm building this in the open and I'd love to develop it alongside people who are actually learning.
-
-**Want to contribute?** PRs are open. Ideas are welcome. If you're learning these tools yourself, you're exactly the right person to help improve this.
-
----
-
-**→ [prep-companion-apps](https://github.com/michaelnocito/prep-companion-apps)** &nbsp;·&nbsp; HTML · JavaScript · sql.js · SVG
+Pictures: Fluent Emoji 3D by Microsoft (MIT license).

@@ -1,16 +1,16 @@
 # Dev guide — Sprint games (revived 2026-12-22)
 
 > **Revived 2026-12-22.** The root, `excel/`, `sql/` and `tableau/` pages are live games
-> again (retired Dec 14, revived Dec 22 after the traffic review). `99_Archive/` keeps
-> the Dec 13 builds. Visible text never says "analyst" or "free"; Gumroad links name the
-> product, never a price. Desktop rules live in the `/* desktop layout v01 */` CSS block,
+> again (retired Dec 14, revived Dec 22 after the traffic review). The Dec 13 builds are in
+> git history (commit 9af478c); the pages in `99_Archive/` only redirect to the home page.
+> Visible text never says "analyst" or "free"; Gumroad links name the product, never a price. Desktop rules live in the `/* desktop layout v01 */` CSS block,
 > the soft modern look in the `soft-modern` block (analyst-prep-kit/tools/soft-modern/apply.py).
 
-Free browser games teaching data-analyst skills, live at
+Browser games for Excel, SQL and Tableau practice, live at
 **https://michaelnocito.github.io/prep-companion-apps/** (GitHub Pages, static,
 built from `main`). Companion games to the Analyst Prep Kit
-(`github.com/michaelnocito/analyst-prep-kit`) — each sprint mirrors one
-kit, unit for unit.
+(`github.com/michaelnocito/analyst-prep-kit`) — the Excel and
+SQL sprints each mirror one kit; the Tableau kit is retired, so that sprint points at a guide.
 
 Local repo: `C:\Users\Mike\Projects\prep-companion-apps`
 `ROADMAP.md` = what's next · `CHANGELOG.md` = what shipped.
@@ -26,8 +26,8 @@ repos pointing here — don't push game changes there.
 
 - **One screen, one task.** Single-column layout. SQL (v1.5.0 on), Excel
   (v1.11.0 on) and Tableau (v1.15.0 on) use candy design N: max 560px, screens
-  Home → lesson intro → question → summary, one main button in the bottom
-  dock, long lists collapsed. No mode
+  Home → question → summary (a lesson opens on its question), one main button in the
+  bottom dock, long lists collapsed. No mode
   toggles, with one exception: the answer-mode switch (Blocks · Fill · Type)
   on question screens (SQL v1.13.0, Excel v1.14.0, Tableau calculated field v1.15.0, Mike's call). The pick is saved in the
   shared key `candy.answer.v1` and becomes the default everywhere. Hints sit
@@ -44,13 +44,16 @@ repos pointing here — don't push game changes there.
   every question screen the "what do I do" text is pinned at the top
   (`.taskbar`, sticky) so it is always visible next to the answer area and the
   answer key. Never make the learner scroll back up to re-read it. Lessons
-  have no separate intro screen: the short refresher lives on the question
-  page, collapsed.
+  have no separate intro screen: `teachHTML()` puts "How it works" (the story
+  line and the tip) above the question, with the worked example folded under
+  "Show an example".
+- **No made-up percentages.** Progress shows lessons done and first-try answers only.
 - **Wording rules:** glossary button is "Explain it to me" (never
   "Learn this first"; no emoji in buttons from SQL v1.5.0 on). Don't use the phrase "plain English" in UI copy
   (removed as insensitive); say "plain-language".
-- Every lesson has a `why` (career context) and a `kitMatch` link to the
-  matching prep-kit lesson.
+- Every lesson has a `why` (how it helps at work) and a `kit` entry, which shows
+  the "Go deeper" link: the Excel or SQL kit, or the Tableau dashboard guide (the
+  Tableau kit is retired). Write "parentheses" for ( ), and "square brackets" for [ ].
 
 ## Hub page
 
@@ -103,6 +106,7 @@ other money wording for Michael's own products. This was removed on
 
 He found the old art pack too cartoonish and picked 3D objects in its place.
 Use `pic(mood, size)`: a laptop on the story card, a check mark on a right
-answer, a light bulb on a miss, a trophy at the end. Art is Fluent Emoji 3D by
-Microsoft (MIT): credit it in About and keep the license text with it (each page's header comment).
+answer, a light bulb on a miss, a trophy at the end. Each unit has one object
+(`UNIT_ART`, drawn by `spot(unit)`), and Home rows use `art(name)`. Art is
+Fluent Emoji 3D by Microsoft (MIT): credit it in About and keep the license text with it (each page's header comment).
 Character names stay in the story text.
