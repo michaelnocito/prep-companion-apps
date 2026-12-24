@@ -6,6 +6,9 @@ restructures or breaking changes.
 
 ---
 
+## [3.2.1] — 2026-12-24 — Footer versions match
+- The footer on the hub and the three Sprints shows the same version as the About row.
+
 ## [3.2.0] — 2026-12-24 — 3D objects in place of the people drawings
 - The drawings of Srbina are gone from the hub and all three Sprints (Michael: too
   cartoonish). 3D objects take their place: a laptop on the story card, a check mark on a
