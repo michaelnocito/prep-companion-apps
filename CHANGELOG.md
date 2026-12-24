@@ -6,6 +6,9 @@ restructures or breaking changes.
 
 ---
 
+## [3.3.1] - 2026-12-24 - Bold small titles
+- Tile and card titles that stayed thin are bold, like the rest of the page.
+
 ## [3.3.0] - 2026-12-24 - Global polish
 - SQL and Tableau lessons open on their question, like the Excel Sprint and the kits. "How it works" sits above it, and the worked example is under "Show an example".
 - One 3D picture per unit replaces the flat drawings, and Home rows use 3D pictures too.
