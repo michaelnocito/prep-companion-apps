@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [3.1.0] — 2026-12-24 — SQL Sprint links to the SQL Drill
+- SQL Sprint 1.21.0: a "Try SQL Drill" card above the footer on Home and on the
+  summary screen. It matches the "Try SQL Sprint" card on the drill page.
+
 ## [3.0.1] — 2026-12-22 — New share pictures
 - New link-preview pictures (`social/*_v02.png`) made from the revived pages, with no
   "Analyst" or "Free" wording. The Dec 13 pictures moved to `99_Archive/social/`.
