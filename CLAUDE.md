@@ -98,3 +98,11 @@ other money wording for Michael's own products. This was removed on
 - Run `node tools/check-no-prices.js` before every commit. CI runs it too
   (`.github/workflows/no-prices.yml`) and fails on any price.
 - Money inside lesson content (revenue, unit_price, exam fees) is fine.
+
+## No people drawings (Michael, 2026-12-24)
+
+He found the old art pack too cartoonish and picked 3D objects in its place.
+Use `pic(mood, size)`: a laptop on the story card, a check mark on a right
+answer, a light bulb on a miss, a trophy at the end. Art is Fluent Emoji 3D by
+Microsoft (MIT): credit it in About and keep the license text with it (each page's header comment).
+Character names stay in the story text.
