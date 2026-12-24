@@ -6,6 +6,14 @@ restructures or breaking changes.
 
 ---
 
+## [3.2.0] — 2026-12-24 — 3D objects in place of the people drawings
+- The drawings of Srbina are gone from the hub and all three Sprints (Michael: too
+  cartoonish). 3D objects take their place: a laptop on the story card, a check mark on a
+  right answer, a light bulb on a miss and a trophy at the end. The story text stays.
+- Art is Fluent Emoji 3D by Microsoft (MIT), inlined, with its license in each page's
+  header comment. Saved progress is unchanged.
+- New link-preview pictures (`social/*_v03.png`); the v02 pictures moved to `99_Archive/social/`.
+
 ## [3.1.0] — 2026-12-24 — SQL Sprint links to the SQL Drill
 - SQL Sprint 1.21.0: a "Try SQL Drill" card above the footer on Home and on the
   summary screen. It matches the "Try SQL Sprint" card on the drill page.
