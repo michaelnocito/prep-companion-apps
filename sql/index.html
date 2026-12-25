@@ -3,7 +3,7 @@
 <!--
   File: sql/index.html  (local copy: 2026_sql-sprint_v08.html)
   App: SQL Sprint (Part 2 of the Sprint games)
-  Version: 1.24.1
+  Version: 1.25.0
   Art: Fluent Emoji 3D by Microsoft, used under the MIT License:
   Copyright (c) Microsoft Corporation.
 
@@ -25,6 +25,10 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
   Changelog (newest first)
+  1.25.0 2026-12-25  On phones and small screens the answer shows above the Check bar when a lesson opens: after the first lesson
+                     "How it works" starts as one line you can open (also on the two-table lesson), and tables are tighter. A
+                     text box you tap moves clear of the bar. A wrong answer no longer flashes a sideways scrollbar. Saved
+                     progress is unchanged.
   1.24.1 2026-12-25  On an iPhone the question stays at the top of the screen with the keyboard open, down to the end of the page,
                      and below the top bar when the page runs inside an app. Saved progress is unchanged.
   1.24.0 2026-12-25  On a computer the question and answers sit beside the table, and on a phone the top of a lesson is shorter,
@@ -641,6 +645,47 @@ table.sheet{border-collapse:separate;border-spacing:0}
 @media (min-width:1024px) and (max-width:1199px){
   .tables.side .sheet th,.tables.side .sheet td{padding:6px 7px}
 }
+/* phone lessons (2026-12-25b): "How it works" is one row that opens and closes, tables and the answer switch take less height, so the answer
+   shows above the Check bar on arrival. The verdict bar moves its contents, not itself: a moving full-width bar made a sideways scrollbar. */
+html:has(body[data-screen="question"]){scroll-padding-top:72px}
+.dock.ok,.dock.bad{animation:none}
+.dock.ok>*{animation:pop .3s ease-out}
+.dock.bad>*{animation:shake .3s}
+.teachtog,.teachtog .tpeek{display:none}
+.teachbody{display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%}
+@media (max-width:1023px){
+  body[data-screen="question"] main{gap:8px}
+  .teach{padding:0;gap:0}
+  .teachtog{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:18px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  html body .teach .teachtog .spot{position:static;flex:none}
+  .teachtog .label{flex:none;color:var(--tdeep);font-size:13px}
+  .teachtog .tbadge{color:var(--muted);font-size:12px}
+  .teach.shut .tbadge{display:none}
+  .teach.shut .teachtog .tpeek{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500}
+  .teach.shut .teachbody{display:none}
+  .teachbody{display:block;padding:0 14px 10px}
+  .teachtext{display:block}
+  .teachtext p+p{margin-top:3px}
+  .teachrow>.spot,.teachtext>.label{display:none}
+  .sheet{line-height:1.3}
+  .sheet th,.sheet td,.sheet.grid th,.sheet.grid td{padding-top:2px;padding-bottom:2px}
+  .tables .sumrow{padding:7px 14px}
+  .tables .tw{padding-bottom:8px}
+  .sumrow .xnote{font-size:12px;color:var(--muted)}
+  .opt{padding:8px 12px}
+  .amode{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .amode>.label{flex:none}
+  .amode>.seg{flex:1;min-width:0}
+  .amtip{flex:none;width:100%;margin-top:4px;padding:5px 6px 5px 12px;line-height:1.35}
+  .amtip::before{left:116px}
+  .amtip .amlong{display:none}
+  /* the empty lane says what to do, so its label stays for screen readers only */
+  .bpool{margin-top:8px}
+  #bLab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .bline{margin-top:0;padding:4px 6px;min-height:54px}
+}
+/* three tiles under Go further on a phone: the first spans the row, so no slot is empty */
+@media (max-width:1023px){.gofar .tilebtn.wide{grid-column:1/-1}}
 /* look fixes end */
 </style>
 </head>
@@ -657,7 +702,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
   <main id="screen" tabindex="-1"><noscript><p>This game needs JavaScript turned on.</p></noscript></main>
   <div class="dock" id="dock"></div>
 </div>
-<script>window.SITE_NAV = {crumb:['All sprints','https://michaelnocito.github.io/prep-companion-apps/','SQL Sprint'],links:[['All sprints','https://michaelnocito.github.io/prep-companion-apps/']],ver:'1.24.1'};</script>
+<script>window.SITE_NAV = {crumb:['All sprints','https://michaelnocito.github.io/prep-companion-apps/','SQL Sprint'],links:[['All sprints','https://michaelnocito.github.io/prep-companion-apps/']],ver:'1.25.0'};</script>
 <script>
 /* site-standards v01 (2026-11-30): breadcrumb, site footer with Privacy choices, dock height for scroll padding.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], ver:'x'} before this runs. */
@@ -710,7 +755,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.24.1';
+  const VERSION = '1.25.0';
   const KEY = 'sqlSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'sqlSprint.theme.v1';
@@ -1231,7 +1276,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
   function saveAns() { try { localStorage.setItem(ANS_KEY, JSON.stringify(ans)); } catch (e) {} }
   let ans = loadAns();
   const ui = { screen: 'home', blkOrder: [], blk: [], fillv: [], lesson: 0, misses: 0, missed: new Set(), order: [], pick: null, draft: '', fb: null, lastRes: null,
-               back: 'home', gOpen: null, gq: '', allOpen: false, paletteOpen: false, attemptNo: 0, lessonSecs: 0, chal: null, mdraft: '', mres: null, mfb: null, csv: null, moreOpen: false, aboutOpen: false, storyOpen: false, resetArm: false, exOpen: false, helper: false, beans: 0, busy: false };
+               back: 'home', gOpen: null, gq: '', allOpen: false, paletteOpen: false, attemptNo: 0, lessonSecs: 0, chal: null, mdraft: '', mres: null, mfb: null, csv: null, moreOpen: false, aboutOpen: false, storyOpen: false, resetArm: false, exOpen: false, teachOpen: null, helper: false, beans: 0, busy: false };
   let helperTimer = null;
 
   /* ── Home story: one object per sprint (reuse for Excel and Tableau); asks = one per unit ── */
@@ -1321,10 +1366,13 @@ table.sheet{border-collapse:separate;border-spacing:0}
   function exampleHTML(x) {
     return `<div class="card pad"><pre class="code">${esc(x.sql)}</pre><div class="tw" style="padding:0">${tableHTML(x.cols, x.rows)}</div></div>`;
   }
+  /* On small screens the idea starts closed, once a first lesson is done, where the answer needs the room: every write or build question and the two-table one.
+     Its row shows the start of the tip. Wide screens always show all of it (the row is hidden there). */
+  const teachShut = l => ui.teachOpen === null ? save.done.length > 0 && (l.mode !== 'buttons' || l.tables.length > 1) : !ui.teachOpen;
   /* The idea, above the question: story line and tip; the worked example stays folded. */
   function teachHTML(l) {
-    const o = ui.exOpen;
-    return `<section class="teach" id="teach" aria-label="How it works"><div class="teachrow">${spot(unitOf(ui.lesson))}<div class="teachtext" id="teachText"><span class="label">How it works<span class="tbadge" aria-hidden="true">${esc(l.badge)}</span></span><p class="linkback">${fmt(l.story)}</p><p>${fmt(l.tip)}</p></div></div>${l.example ? `<button type="button" class="textlink" data-act="exTog" aria-expanded="${o}" aria-controls="exBody">${o ? 'Hide the example' : 'Show an example'}</button><div class="howbody" id="exBody"${o ? '' : ' hidden'}>${exampleHTML(l.example)}</div>` : ''}</section>`;
+    const o = ui.exOpen, shut = teachShut(l);
+    return `<section class="teach${shut ? ' shut' : ''}" id="teach" aria-label="How it works"><button type="button" class="teachtog" data-act="teachTog" aria-expanded="${!shut}" aria-controls="teachBody">${spot(unitOf(ui.lesson))}<span class="label">How it works</span><span class="tbadge" aria-hidden="true">${esc(l.badge)}</span><span class="tpeek" aria-hidden="true">${fmt(l.tip)}</span>${IC.chev}</button><div class="teachbody" id="teachBody"><div class="teachrow">${spot(unitOf(ui.lesson))}<div class="teachtext" id="teachText"><span class="label">How it works</span><p class="linkback">${fmt(l.story)}</p><p>${fmt(l.tip)}</p></div></div>${l.example ? `<button type="button" class="textlink" data-act="exTog" aria-expanded="${o}" aria-controls="exBody">${o ? 'Hide the example' : 'Show an example'}</button><div class="howbody" id="exBody"${o ? '' : ' hidden'}>${exampleHTML(l.example)}</div>` : ''}</div></section>`;
   }
 
   /* The hint sits above typed and built answers, so it stays in view with a phone keyboard open. With answer buttons it sits below
@@ -1364,7 +1412,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
     const m = ans.mode, solvedNow = !!(fb && fb.kind === 'ok');
     const sw = `<div class="amode"><span class="label" id="amLab">How to answer</span><div class="seg" role="group" aria-labelledby="amLab">${AMODES.map(([id, name]) =>
       `<button class="segb" data-act="amode" data-m="${id}" aria-pressed="${m === id}"${solvedNow ? ' disabled' : ''}>${name}</button>`).join('')}</div>
-      ${ans.tip ? '' : `<div class="amtip" role="note"><span><b>Three ways to answer.</b> Tap Blocks, Fill or Type. Your pick stays as your default.</span><button type="button" data-act="amtip">Got it</button></div>`}</div>`;
+      ${ans.tip ? '' : `<div class="amtip" role="note"><span><b>Three ways to answer.</b> <span class="amlong">Tap Blocks, Fill or Type. </span>Your pick stays as your default.</span><button type="button" data-act="amtip">Got it</button></div>`}</div>`;
     let area;
     if (m === 'blocks') {
       const placed = ui.blk.map((k, p) => `<button class="tile on" data-act="tileOut" data-p="${p}" aria-label="Remove ${esc(l.tiles[k])}"${solvedNow ? ' disabled' : ''}>${esc(l.tiles[k])}</button>`).join('');
@@ -1568,10 +1616,22 @@ table.sheet{border-collapse:separate;border-spacing:0}
     ui.order = lessons[i].options ? shuffle(lessons[i].options) : [];
     const l = lessons[i];
     ui.blkOrder = l.tiles ? shuffle(l.tiles.map((t, k) => k)) : []; ui.blk = []; ui.fillv = [];
-    ui.exOpen = false;
+    ui.exOpen = false; ui.teachOpen = null;
     go('question'); startTimer(); track('lesson_start');
   }
   function focusSel(sel) { const e = document.querySelector(sel); if (e) e.focus(); return !!e; }
+  /* Scroll only as far as needed to put an answer box between the pinned question and the Check bar (or the phone keyboard). */
+  function clearBar(el) {
+    if (!el || ui.screen !== 'question') return;
+    const r = el.getBoundingClientRect(), tb = document.querySelector('.taskbar'), vv = window.visualViewport;
+    const low = Math.min($('dock').getBoundingClientRect().top, vv ? vv.offsetTop + vv.height : window.innerHeight) - 12;
+    const high = (tb ? tb.getBoundingClientRect().height : 0) + 8;
+    let d = Math.max(0, r.bottom - low);
+    if (r.top - d < high) d = r.top - high;
+    if (Math.abs(d) > 1) window.scrollBy(0, d);
+  }
+  const boxOf = e => !e || !e.matches ? null : e.id === 'q' ? e.parentElement : e.matches('.fin') ? e.closest('.fillq') : e.matches('.askq') ? e : null;
+  const answerBox = () => { const b = document.querySelector('.bpool'); return b ? b.parentElement : boxOf(document.querySelector('#q, .fin')); };
   function filterGlossary() {
     const q = ui.gq.trim().toLowerCase(); let n = 0;
     document.querySelectorAll('.gsec').forEach(d => { const hit = !q || d.textContent.toLowerCase().includes(q); d.hidden = !hit; if (hit) n++; if (q && hit) d.open = true; });
@@ -1705,6 +1765,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
       case 'open': openLesson(+el.dataset.i); break;
       case 'pick': if (ui.fb) return; ui.pick = ui.order[+el.dataset.k]; render(); focusSel(`[data-act="pick"][data-k="${el.dataset.k}"]`); break;
       case 'check': check(); break;
+      case 'teachTog': { const shut = !$('teach').classList.contains('shut'); ui.teachOpen = !shut; $('teach').classList.toggle('shut', shut); el.setAttribute('aria-expanded', String(!shut)); break; }
       case 'exTog': { ui.exOpen = !ui.exOpen; $('exBody').hidden = !ui.exOpen; el.setAttribute('aria-expanded', String(ui.exOpen)); el.textContent = ui.exOpen ? 'Hide the example' : 'Show an example'; break; }
       case 'retry': ui.fb = null; if (L().mode === 'buttons') ui.pick = null; render(); focusAnswer(); break;
       case 'amode': {
@@ -1712,7 +1773,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
         if ($('q')) ui.draft = $('q').value;
         ans.mode = el.dataset.m; ans.tip = 1; saveAns();
         if (ui.fb) ui.fb = null;
-        render(); focusSel(`[data-act="amode"][data-m="${ans.mode}"]`);
+        render(); focusSel(`[data-act="amode"][data-m="${ans.mode}"]`); clearBar(answerBox());
         say(AMODES.find(m => m[0] === ans.mode)[1] + ' mode. It stays your default.'); break;
       }
       case 'amtip': ans.tip = 1; saveAns(); render(); focusSel(`[data-act="amode"][data-m="${ans.mode}"]`); break;
@@ -1767,6 +1828,8 @@ table.sheet{border-collapse:separate;border-spacing:0}
     if (e.target.id === 'mq') ui.mdraft = e.target.value;
     if (e.target.id === 'gq') { ui.gq = e.target.value; filterGlossary(); }
   });
+  document.addEventListener('focusin', e => { const b = boxOf(e.target); if (b) setTimeout(() => { if (document.contains(b)) clearBar(b); }, 0); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { const b = boxOf(document.activeElement); if (b) clearBar(b); });
   document.addEventListener('keydown', e => {
     if ((e.target.id === 'q' || (e.target.classList && e.target.classList.contains('fin'))) && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); check(); }
     if (e.target.id === 'mq' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); myRun(); }
