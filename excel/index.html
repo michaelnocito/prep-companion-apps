@@ -3,7 +3,7 @@
 <!--
   File: excel/index.html  (local copy: 2026_excel-sprint_v01.html)
   App: Excel Sprint (Part 1 of the Sprint games)
-  Version: 1.26.0
+  Version: 1.26.1
   Art: Fluent Emoji 3D by Microsoft, used under the MIT License:
   Copyright (c) Microsoft Corporation.
 
@@ -25,6 +25,8 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
   Changelog (newest first)
+  1.26.1 2026-12-25  On an iPhone the question stays at the top of the screen with the keyboard open, down to the end of the page,
+                     and below the top bar when the page runs inside an app. Saved progress is unchanged.
   1.26.0 2026-12-25  On a computer the question and answers sit beside the table, and on a phone the top of a lesson is shorter,
                      so the Check bar no longer covers the answers. Tables look like the ones in the kits. A picked answer stays
                      gray until it is checked. The message after a miss says "Not yet" once. Saved progress is unchanged.
@@ -435,9 +437,13 @@ html .pic .art3d{width:74%;height:74%}
     .wkcap{margin:0;min-height:3.2em;font-weight:700;font-size:15px}
     .wkctl{display:flex;gap:8px}
     /* One-screen lesson (v1.22.0) */
-    .taskbar{position:sticky;top:0;z-index:6;margin:-4px -16px 0;padding:6px 16px;background:var(--bg);box-shadow:0 3px 8px rgba(20,50,80,.12)}
+    .taskbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:-4px -16px 0;padding:6px 16px;background:var(--bg);box-shadow:0 3px 8px rgba(20,50,80,.12)}
     .taskbar .prompt{font-size:22px;line-height:1.25;margin:0}
     .taskbar .prompt.long{font-size:19px}
+    /* inside an app the page runs under the app's own top bar: the question stops below it and the strip behind it stays clear */
+    body[data-screen="question"]::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+    .taskbar .prompt{overflow-wrap:anywhere}
+    html.kbopen .taskbar .prompt,html.kbopen .taskbar .prompt.long{font-size:16px;line-height:1.3}
     .youans{display:flex;flex-direction:column;gap:2px}
     .youans code{font-size:15px;word-break:break-word}
     .wk td.wa{background:var(--ok-b);color:var(--ok-ink);outline:3px solid var(--ok-deep);outline-offset:-3px;font-weight:800;animation:wapulse 1.1s ease-in-out 2}
@@ -700,7 +706,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
   <main id="screen" tabindex="-1"><noscript><p>This game needs JavaScript turned on.</p></noscript></main>
   <div class="dock" id="dock"></div>
 </div>
-<script>window.SITE_NAV = {crumb:['All sprints','https://michaelnocito.github.io/prep-companion-apps/','Excel Sprint'],links:[['All sprints','https://michaelnocito.github.io/prep-companion-apps/']],ver:'1.26.0'};</script>
+<script>window.SITE_NAV = {crumb:['All sprints','https://michaelnocito.github.io/prep-companion-apps/','Excel Sprint'],links:[['All sprints','https://michaelnocito.github.io/prep-companion-apps/']],ver:'1.26.1'};</script>
 <script>
 /* site-standards v01 (2026-11-30): breadcrumb, site footer with Privacy choices, dock height for scroll padding.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], ver:'x'} before this runs. */
@@ -752,7 +758,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.26.0';
+  const VERSION = '1.26.1';
   /* The site footer reads its version from here, so it can't fall behind again. */
   if (window.SITE_NAV) window.SITE_NAV.ver = VERSION;
   const KEY = 'excelSprint.v1';
@@ -1815,7 +1821,47 @@ table.sheet{border-collapse:separate;border-spacing:0}
     pal.hidden = !ui.paletteOpen;
     if (ui.screen === 'glossary') filterGlossary();
     if (W && $('wk')) wkPaint();
+    if (window.__pinTaskbar) window.__pinTaskbar();
   }
+  /* The question stays in view on a phone (2026-12-25, same code as the kits). Safari keeps the page its full size when the
+     keyboard opens and slides the part you can see around inside it, so the bar's sticky "top" follows the visible part.
+     Nothing is measured from the bar itself: a position read in the middle of a scroll can be out of date. */
+  (function pinTaskbar() {
+    const vv = window.visualViewport, root = document.documentElement;
+    let raf = 0, settle = 0;
+    const fit = () => {
+      raf = 0;
+      const tb = document.querySelector('.taskbar'), zoom = (vv && vv.scale) || 1, full = root.clientHeight || window.innerHeight;
+      const open = !!vv && vv.height * zoom < full - 120;
+      root.classList.toggle('kbopen', open);
+      if (!tb) return;
+      /* on a phone held sideways with the keyboard up, the answer box needs the room more than the question does */
+      const follow = !!vv && (open || zoom > 1.01) && vv.height - tb.offsetHeight > 90;
+      const top = follow ? `calc(${Math.max(0, Math.floor(vv.offsetTop))}px + env(safe-area-inset-top, 0px))` : '';
+      if (tb.dataset.top !== top) { tb.dataset.top = top; tb.style.top = top; }
+    };
+    const ask = () => {
+      if (!raf) raf = (window.requestAnimationFrame || setTimeout)(fit);
+      clearTimeout(settle); settle = setTimeout(fit, 250);   /* once more when things stop moving */
+    };
+    /* keep the answer box between the question and the keyboard */
+    const keepInView = el => {
+      if (!el || !el.isConnected) return;
+      const tb = document.querySelector('.taskbar'), top0 = vv ? vv.offsetTop : 0, h = vv ? vv.height : window.innerHeight;
+      const bar = tb ? (parseFloat(getComputedStyle(tb).top) || 0) + tb.offsetHeight : 0;
+      const r = el.getBoundingClientRect(), topLimit = Math.max(top0, bar) + 8, bottomLimit = top0 + h - 8;
+      if (r.top < topLimit) window.scrollBy(0, r.top - topLimit);
+      else if (r.bottom > bottomLimit) window.scrollBy(0, Math.min(r.bottom - bottomLimit, r.top - topLimit));
+    };
+    if (vv) { vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); }
+    window.addEventListener('scroll', ask, { passive: true });
+    document.addEventListener('focusin', e => {
+      const t = e.target;
+      if (t && t.matches && t.matches('#q, .fin') && window.matchMedia && window.matchMedia('(pointer:coarse)').matches) setTimeout(() => { fit(); keepInView(t); }, 350);
+    });
+    document.addEventListener('focusout', () => setTimeout(ask, 350));   /* the keyboard is on its way down */
+    window.__pinTaskbar = fit;   /* each new question calls it */
+  })();
   function go(s, opt) {
     opt = opt || {};
     if (s !== 'lunch' && ui.helper) setHelper(false);
@@ -2047,7 +2093,7 @@ table.sheet{border-collapse:separate;border-spacing:0}
     if (first) {
       /* Put the animation card just under the pinned task, so the whole table shows and nothing jumps later. */
       const card = $('wk'), tb = document.querySelector('.taskbar');
-      const y = card ? Math.max(0, Math.round(card.getBoundingClientRect().top + window.scrollY - (tb ? tb.offsetHeight : 0) - 8)) : 0;
+      const y = card ? Math.max(0, Math.round(card.getBoundingClientRect().top + window.scrollY - (tb ? tb.offsetHeight + (parseFloat(getComputedStyle(tb).top) || 0) : 0) - 8)) : 0;
       try { window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }
     }
     if (first) track('walk_start');
