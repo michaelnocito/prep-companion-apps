@@ -6,6 +6,12 @@ restructures or breaking changes.
 
 ---
 
+## [3.4.0] - 2026-12-25 - Answers in view
+- On a computer, the question and its answers sit beside the table, so the Check bar covers nothing. On a phone, "How it works" is shorter and the hint sits below the answers.
+- Sample tables have the rounded look of the kits. On a phone they leave out columns the question doesn't use and say so.
+- Excel Sprint: a picked answer stays gray until it is checked.
+- Hub: progress bars show the real progress, and Start sits in the top bar on a computer.
+
 ## [3.3.2] - 2026-12-25
 
 ### Fixed

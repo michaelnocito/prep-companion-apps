@@ -3,7 +3,7 @@
 <!--
   File: index.html  (local copy: 2026_sprint-hub_v01.html)
   App: Sprint games hub
-  Version: 1.22.0
+  Version: 1.23.0
   Art: Fluent Emoji 3D by Microsoft, used under the MIT License:
   Copyright (c) Microsoft Corporation.
 
@@ -25,6 +25,8 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
   Changelog (newest first)
+  1.23.0 2026-12-25  On a computer: an empty progress bar on the main card looks empty, the account button sits at the far
+                     right, and Start moved into the top bar so it no longer covers the About row. Phones are unchanged.
   1.22.0 2026-12-24  3D objects replace the line icons on the sprint cards and rows. The Skill by Skill card names what is there
                      now (Excel, SQL, SQL Drill, guides); links to retired kits are gone. Saved progress is unchanged.
   1.18.0 2026-11-29  Link preview image and tags; Privacy link.
@@ -396,6 +398,21 @@ table.grid tr.used td{background:var(--tile);color:var(--tdeep);font-weight:700}
 html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
 @media (min-width:1024px){html .sect>.readq{box-shadow:0 0 0 8px var(--card),0 -10px 0 8px var(--card)}}
 /* soft-modern:end */
+/* look fixes (2026-12-25) */
+@media (min-width:1024px){
+  /* the track of an empty bar was near white on the deep card, so 0 of 14 looked finished */
+  body[data-screen="hub"] .sprint.hero .mini{background:color-mix(in srgb,var(--card) 26%,transparent)}
+  body[data-screen="hub"] .sprint.hero .mini i{background:var(--card)}
+  /* top bar: brand and Colors on the left; account and Start at the far right (the shared rule looks for #pal, this button is #palbtn) */
+  html .mast #palbtn{margin:0 auto 0 12px}
+  html .mast:has(>.palette:not([hidden])) #palbtn{margin-right:0}
+  html .mast>.palette{margin-right:auto}
+  .mast .hdcta{margin-left:0}
+  /* Start lives in the top bar here, as on the sprint pages, so nothing floats over the rows */
+  body[data-screen="hub"] .dock{display:none}
+  html{scroll-padding-bottom:16px}
+}
+/* look fixes end */
 </style>
 </head>
 <body data-screen="hub">
@@ -407,6 +424,7 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
     <div data-site-crumb></div>
     <div class="brand">Sprint games</div>
     <button type="button" class="xbtn" id="palbtn" aria-label="Colors" aria-expanded="false" aria-controls="palette" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></button>
+    <a class="go hdcta deskonly" id="goTop" href="excel/"><span>Start Part 1</span></a>
   </header>
   <div class="palette" id="palette" role="group" aria-label="Colors and light mode" hidden></div>
   </div>
@@ -476,11 +494,11 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
     <section class="gofar" aria-label="Go further"><span class="label">Go further</span><div class="grid2"><a class="tilebtn wide press" href="https://michaelnocito.gumroad.com/l/sql-for-analysts?utm_source=sprint&amp;utm_medium=sprint-hub&amp;utm_campaign=sql-for-analysts" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','gumroad_click',{product:'sql-for-analysts',kit:'sprint-hub',placement:'sprint-home'})"><b>The SQL workbook</b><span>Book on Gumroad · the queries work asks for, explained line by line, with practice and answers</span></a><a class="tilebtn press" href="https://michaelnocito.gumroad.com/l/excel-for-analysts?utm_source=sprint&amp;utm_medium=sprint-hub&amp;utm_campaign=excel-for-analysts" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','gumroad_click',{product:'excel-for-analysts',kit:'sprint-hub',placement:'sprint-home'})"><b>Excel for Everyday Work</b><span>Book on Gumroad · fifteen chapters on one small business, with a practice workbook</span></a><a class="tilebtn press" href="https://michaelnocito.gumroad.com/l/analyst-os?utm_source=sprint&amp;utm_medium=sprint-hub&amp;utm_campaign=analyst-os" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','gumroad_click',{product:'analyst-os',kit:'sprint-hub',placement:'sprint-home'})"><b>The Data Work OS for Claude</b><span>Tool on Gumroad · scope a request, check the data, review the SQL</span></a></div></section>
 
     <details class="card raised" id="about">
-      <summary class="rowbtn press"><span class="rowicon" aria-hidden="true"><img class="art3d" src="data:image/webp;base64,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" alt="" decoding="async"></span><span class="rowtext"><span>About</span><small>Version <span class="vnum">1.22.0</span>, links</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+      <summary class="rowbtn press"><span class="rowicon" aria-hidden="true"><img class="art3d" src="data:image/webp;base64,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" alt="" decoding="async"></span><span class="rowtext"><span>About</span><small>Version <span class="vnum">1.23.0</span>, links</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
       <div class="rowbody">
         <p>Each sprint is 14 short lessons in one skill: Excel formulas, SQL queries run in your browser, or Tableau-style charts. One task per screen, instant feedback, and a story that carries from one part to the next. Your progress is saved in this browser.</p>
         <p class="links">Built by <a href="https://michaelnocito.github.io">Michael Nocito</a> · <a href="https://github.com/michaelnocito/prep-companion-apps">GitHub ↗</a> · <a href="https://michaelnocito.github.io/analyst-prep-kit/privacy.html">Privacy</a></p>
-        <p class="ver">v<span class="vnum">1.22.0</span> · Art: Fluent Emoji 3D by Microsoft (MIT license)</p>
+        <p class="ver">v<span class="vnum">1.23.0</span> · Art: Fluent Emoji 3D by Microsoft (MIT license)</p>
       </div>
     </details>
     <div data-site-footer></div>
@@ -488,7 +506,7 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
 
   <div class="dock"><a class="go gloss" id="go" href="excel/"><span>Start Part 1</span></a></div>
 </div>
-<script>window.SITE_NAV = {crumb:['Skill by Skill','https://michaelnocito.github.io/analyst-prep-kit/','Sprint games'],ver:'1.22.0'};</script>
+<script>window.SITE_NAV = {crumb:['Skill by Skill','https://michaelnocito.github.io/analyst-prep-kit/','Sprint games'],ver:'1.23.0'};</script>
 <script>
 /* site-standards v01 (2026-11-30): breadcrumb, site footer with Privacy choices, dock height for scroll padding.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], ver:'x'} before this runs. */
@@ -540,7 +558,7 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.22.0';
+  const VERSION = '1.23.0';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEYS = ['sqlSprint.theme.v1', 'excelSprint.theme.v1', 'tableauSprint.theme.v1'];
   /* Story order. `lessons` must match each sprint's lesson count (the tests check it). */
@@ -621,9 +639,10 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
     $('goal').innerHTML = finished ? '<b>Goal reached.</b>' : '<b>Goal:</b> name the top lead and show why.';
     $('pic').dataset.mood = finished ? 'happy' : 'calm';
     $('pic').firstElementChild.src = finished ? HAPPY : CALM;
-    const go = $('go');
-    go.setAttribute('href', next.id + '/');
-    go.firstElementChild.textContent = `${finished ? 'Review' : next.started ? 'Continue' : 'Start'} Part ${part}`;
+    [$('go'), $('goTop')].forEach(go => {
+      go.setAttribute('href', next.id + '/');
+      go.firstElementChild.textContent = `${finished ? 'Review' : next.started ? 'Continue' : 'Start'} Part ${part}`;
+    });
   }
 
   /* ── Events ── */

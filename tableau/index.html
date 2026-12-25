@@ -3,7 +3,7 @@
 <!--
   File: tableau/index.html  (local copy: 2026_tableau-sprint_v02.html)
   App: Tableau Sprint (Part 3 of the Sprint games)
-  Version: 1.22.0
+  Version: 1.23.0
   Art: Fluent Emoji 3D by Microsoft, used under the MIT License:
   Copyright (c) Microsoft Corporation.
 
@@ -25,6 +25,10 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
   Changelog (newest first)
+  1.23.0 2026-12-25  On a computer the question and answers sit beside the table, and on a phone the top of a lesson is shorter,
+                     so the Check bar no longer covers the answers. Tables look like the ones in the kits. A picked answer stays
+                     gray until it is checked. On a phone the open data table leaves out Rep and Close Date. Saved progress is
+                     unchanged.
   1.22.0 2026-12-24  A lesson opens on its question: the short idea sits above it, the worked example under "Show an example".
                      3D objects replace the flat unit drawings and the line icons on the Home rows. Progress shows lessons
                      done and first-try answers only. Links to retired kits are gone. Saved progress is unchanged.
@@ -598,6 +602,68 @@ table.grid tr.used td{background:var(--tile);color:var(--tdeep);font-weight:700}
 html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
 @media (min-width:1024px){html .sect>.readq{box-shadow:0 0 0 8px var(--card),0 -10px 0 8px var(--card)}}
 /* soft-modern:end */
+/* look fixes (2026-12-25): the kits' table look, a neutral picked answer, a shorter lesson top on phones, question and data side by side on desktop */
+table.sheet{border-collapse:separate;border-spacing:0}
+.sheet th,.sheet td{border:0;padding:6px 12px}
+.sheet th{background:var(--tile);color:var(--tdeep)}
+:where(.sheet:not(.grid) tbody tr:nth-child(even)) td{background:color-mix(in srgb,var(--tile) 40%,transparent)}
+.sheet thead tr:first-child th:first-child{border-top-left-radius:14px}
+.sheet thead tr:first-child th:last-child{border-top-right-radius:14px}
+.sheet tbody tr:last-child>:first-child{border-bottom-left-radius:14px}
+.sheet tbody tr:last-child>:last-child{border-bottom-right-radius:14px}
+.sheet .coord{background:var(--chipbg);color:var(--muted)}
+.sheet.grid{font-size:13px}
+.sheet.grid th,.sheet.grid td{padding:6px 10px}
+.sheet.grid .coord{padding:6px 8px}
+.sheet.grid td{border-left:1px solid var(--sep)}
+@media (max-width:1023px){.sheet.grid{font-size:12px}.sheet.grid th,.sheet.grid td{padding:3px 6px}.sheet.grid .coord{padding:3px 5px}}
+@media (max-width:380px){.sheet.grid th,.sheet.grid td{padding:3px 4px}}
+.tcap{margin:6px 0 5px}
+.xnote{display:none;font-family:var(--sans);font-weight:600}
+/* a picked answer is gray until it is checked: with a green or pink color picked, the accent looked like a verdict */
+.opt.pick{border-color:var(--pf);background:var(--chipbg)}
+.opt.pick .ring{border:7px solid var(--pf)}
+.opt.right{border-color:#7cc242;background:#e4f5d3}
+.opt.right .ring{border-color:#5ea52a}
+.opt.wrong{border-color:#e44a6c;background:#fde6ec}
+.opt.wrong .ring{border-color:#c8304f}
+.tbadge{display:none}
+@media (max-width:1023px){
+  /* the idea stays in view but takes less room: the lesson name moves onto its first line, with a small picture */
+  main>.eyebrow:has(+.teach){display:none}
+  body[data-screen="question"] main{gap:10px}
+  .teach{padding:10px 14px;gap:4px}
+  .teachrow{display:block;position:relative}
+  html body .teach .spot{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px}
+  .teachtext{gap:3px;font-size:15px;line-height:1.4}
+  .teachtext .label{display:flex;align-items:center;gap:8px;min-height:28px;padding-left:36px}
+  .tbadge{display:block;flex:1;min-width:0;text-align:right;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .taskbar .prompt{font-size:20px}
+  .taskbar .prompt.long{font-size:18px}
+  .tables .sumrow{padding:8px 14px}
+  .tables .tw{padding:0 10px 10px}
+  .tables .tcap{margin:0 2px 4px}
+  .sheet{font-size:12px;line-height:1.35}
+  .sheet th,.sheet td{padding:3px 6px}
+  .opts{gap:8px}
+  .opt{padding:10px 12px}
+}
+@media (max-width:560px){
+  .sheet .xh{display:none}
+  .xnote{display:inline}
+  div.xnote{display:block}
+}
+@media (min-width:1024px){
+  /* a lesson with its table open: the idea, question and answers on the left, the table on the right (as in the kits) */
+  body[data-screen="question"] main:has(>.tables.side){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:repeat(12,auto) 1fr;column-gap:36px;row-gap:0;align-content:start}
+  main:has(>.tables.side)>*{grid-column:1;min-width:0;margin-bottom:12px}
+  main:has(>.tables.side)>.taskbar{margin:-6px 0 10px;padding:8px 2px 10px}
+  main:has(>.tables.side)>.tables.side{grid-column:2;grid-row:1/-1;align-self:start;position:sticky;top:16px;margin:0;max-height:calc(100vh - var(--dockh,96px) - 48px);overflow:auto}
+}
+@media (min-width:1024px) and (max-width:1199px){
+  .tables.side .sheet th,.tables.side .sheet td{padding:6px 7px}
+}
+/* look fixes end */
 </style>
 </head>
 <body>
@@ -613,7 +679,7 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
   <main id="screen" tabindex="-1"><noscript><p>This game needs JavaScript turned on.</p></noscript></main>
   <div class="dock" id="dock"></div>
 </div>
-<script>window.SITE_NAV = {crumb:['All sprints','https://michaelnocito.github.io/prep-companion-apps/','Tableau Sprint'],links:[['All sprints','https://michaelnocito.github.io/prep-companion-apps/']],ver:'1.22.0'};</script>
+<script>window.SITE_NAV = {crumb:['All sprints','https://michaelnocito.github.io/prep-companion-apps/','Tableau Sprint'],links:[['All sprints','https://michaelnocito.github.io/prep-companion-apps/']],ver:'1.23.0'};</script>
 <script>
 /* site-standards v01 (2026-11-30): breadcrumb, site footer with Privacy choices, dock height for scroll padding.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], ver:'x'} before this runs. */
@@ -665,7 +731,7 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.22.0';
+  const VERSION = '1.23.0';
   const KEY = 'tableauSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'tableauSprint.theme.v1';
@@ -1142,8 +1208,10 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
     return `<table class="sheet"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
   const DCOLS = ['lead', 'region', 'status', 'rep', 'month', 'calls', 'revenue'];
-  const dataTable = () => `<table class="sheet" aria-label="leads"><thead><tr>${DCOLS.map(c => `<th class="${isDim(c) ? 'dim' : 'meas'}">${esc(fieldName(c))}</th>`).join('')}</tr></thead><tbody>${DATA.map(r => `<tr>${DCOLS.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const tableCard = open => `<details class="card tables"${open ? ' open' : ''}><summary><span class="sumrow"><span>Show data</span>${IC.chev}</span><span class="colsum">leads · ${DATA.length} rows: ${DCOLS.map(fieldName).join(', ')}</span></summary><div class="tw">${dataTable()}</div></details>`;
+  /* On a small screen an open table leaves out Rep and Close Date, so it fits without scrolling sideways. */
+  const PHONE_OFF = ['rep', 'month'];
+  const dataTable = fit => `<table class="sheet" aria-label="leads"><thead><tr>${DCOLS.map(c => `<th class="${isDim(c) ? 'dim' : 'meas'}${fit && PHONE_OFF.includes(c) ? ' xh' : ''}">${esc(fieldName(c))}</th>`).join('')}</tr></thead><tbody>${DATA.map(r => `<tr>${DCOLS.map(c => `<td${fit && PHONE_OFF.includes(c) ? ' class="xh"' : ''}>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const tableCard = open => `<details class="card tables${open ? ' side' : ''}"${open ? ' open' : ''}><summary><span class="sumrow"><span>Show data</span>${IC.chev}</span><span class="colsum">leads · ${DATA.length} rows: ${DCOLS.map(fieldName).join(', ')}</span></summary><div class="tw">${open ? `<div class="tcap xnote">${PHONE_OFF.map(fieldName).join(' and ')} show on wider screens</div>` : ''}${dataTable(open)}</div></details>`;
   /* Worked example with a different rule; its result comes from the same parser. */
   function exampleHTML(text) {
     const run = CALC.parse(text), vals = DATA.map(r => run(r));
@@ -1369,7 +1437,7 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
   /* The idea, above the question: story line and tip; the worked example stays folded. */
   function teachHTML(l) {
     const o = ui.exOpen;
-    return `<section class="teach" id="teach" aria-label="How it works"><div class="teachrow">${spot(unitOf(ui.lesson))}<div class="teachtext" id="teachText"><span class="label">How it works</span><p class="linkback">${fmt(l.story)}</p><p>${fmt(l.tip)}</p></div></div>${l.example ? `<button type="button" class="textlink" data-act="exTog" aria-expanded="${o}" aria-controls="exBody">${o ? 'Hide the example' : 'Show an example'}</button><div class="howbody" id="exBody"${o ? '' : ' hidden'}>${exampleHTML(l.example)}</div>` : ''}</section>`;
+    return `<section class="teach" id="teach" aria-label="How it works"><div class="teachrow">${spot(unitOf(ui.lesson))}<div class="teachtext" id="teachText"><span class="label">How it works<span class="tbadge" aria-hidden="true">${esc(l.badge)}</span></span><p class="linkback">${fmt(l.story)}</p><p>${fmt(l.tip)}</p></div></div>${l.example ? `<button type="button" class="textlink" data-act="exTog" aria-expanded="${o}" aria-controls="exBody">${o ? 'Hide the example' : 'Show an example'}</button><div class="howbody" id="exBody"${o ? '' : ' hidden'}>${exampleHTML(l.example)}</div>` : ''}</section>`;
   }
 
   /* ── Shelf builder (the question screen for build lessons). Tap a field, then a shelf. ── */
@@ -1419,6 +1487,12 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
   }
   function focusKeep(sel) { const e = document.querySelector(sel); if (e) e.focus({ preventScroll: true }); }
 
+  /* The hint sits above typed and built answers, so it stays in view with a phone keyboard open. With answer buttons it sits below
+     them, so every choice shows on arrival. */
+  function hintAndAnswer(l, reveal, answer) {
+    const hint = `<details class="hint"${reveal ? ' open' : ''}><summary>Hint</summary><p>${fmt(l.hint)}</p>${reveal}</details>`;
+    return l.mode === 'buttons' ? answer + hint : hint + answer;
+  }
   function questionView() {
     const l = L(), fb = ui.fb;
     let area;
@@ -1439,7 +1513,7 @@ html .sect>.readq{box-shadow:0 0 0 8px var(--card)}
     const body = `<span class="eyebrow">${esc(l.badge)}</span>${teachHTML(l)}<div class="taskbar"><h1 tabindex="-1" class="prompt${l.task.length > 70 ? ' long' : ''}" aria-describedby="teachText">${esc(l.task)}</h1></div>
       ${l.chart ? `<div class="card canvas">${chartHTML(Object.assign(emptyShelf(), l.chart))}</div>` : ''}
       ${l.tableOpen ? tableCard(true) : l.mode === 'viz' ? tableCard(false) : ''}
-      <details class="hint"${reveal ? ' open' : ''}><summary>Hint</summary><p>${fmt(l.hint)}</p>${reveal}</details>${area}${res}
+      ${hintAndAnswer(l, reveal, area)}${res}
       ${l.kit ? `<a class="kit" href="${KIT_URL}" target="_blank" rel="noopener">Go deeper in the Tableau dashboard guide ↗</a>` : ''}`;
     let dock, cls = '';
     if (!fb) dock = `<button class="soft" data-act="explain">Explain it to me</button>${dockGo('Check', 'check', ' id="checkBtn"')}`;
