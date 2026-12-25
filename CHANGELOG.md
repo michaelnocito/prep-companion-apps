@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [3.4.1] - 2026-12-25 - The question stays in view
+- SQL Sprint 1.24.1, Excel Sprint 1.26.1, Tableau Sprint 1.23.1: on an iPhone the question stays at the top of the screen with the keyboard open, down to the end of the page. Inside an app, it stops below the app's own top bar.
+- Saved progress, keys and lessons are unchanged.
+
 ## [3.4.0] - 2026-12-25 - Answers in view
 - On a computer, the question and its answers sit beside the table, so the Check bar covers nothing. On a phone, "How it works" is shorter and the hint sits below the answers.
 - Sample tables have the rounded look of the kits. On a phone they leave out columns the question doesn't use and say so.
