@@ -6,6 +6,11 @@ restructures or breaking changes.
 
 ---
 
+## [3.3.2] - 2026-12-25
+
+### Fixed
+- Excel Sprint: the "Her manager asks" box on Home has its space back.
+
 ## [3.3.1] - 2026-12-24 - Bold small titles
 - Tile and card titles that stayed thin are bold, like the rest of the page.
 
