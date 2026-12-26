@@ -25,7 +25,7 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
   Changelog (newest first)
-  1.25.0 2026-12-25  On phones and small screens the answer shows above the Check bar when a lesson opens: after the first lesson
+  1.25.0 2026-12-26  On phones and small screens the answer shows above the Check bar when a lesson opens: after the first lesson
                      "How it works" starts as one line you can open (also on the two-table lesson), and tables are tighter. A
                      text box you tap moves clear of the bar. A wrong answer no longer flashes a sideways scrollbar. Saved
                      progress is unchanged.
@@ -632,6 +632,8 @@ table.sheet{border-collapse:separate;border-spacing:0}
 }
 @media (max-width:560px){
   .sheet .xh{display:none}
+  .tables.allcols .sheet .xh{display:table-cell}
+  button.xall{display:inline-flex;align-items:center;min-height:32px;margin:0 0 4px;padding:0 10px;border:0;border-radius:999px;background:var(--chipbg);color:var(--tdeep);font-size:13px;cursor:pointer}
   .xnote{display:inline}
   div.xnote{display:block}
 }
@@ -1177,7 +1179,7 @@ html:has(body[data-screen="question"]){scroll-padding-top:72px}
   function tablesHTML(l, open) {
     const names = l.tables || ['leads'];
     const keep = n => open && l.phone && l.phone[n], left = n => keep(n) ? DATA[n].cols.filter(c => !keep(n).includes(c)) : [];
-    return `<details class="card tables${open ? ' side' : ''}"${open ? ' open' : ''}><summary><span class="sumrow"><span>Show tables</span>${IC.chev}</span><span class="colsum">${names.map(n => `${n}: ${DATA[n].cols.join(', ')}`).join('<br>')}</span></summary><div class="tw">${names.map(n => `<div class="tcap">${n}${left(n).length ? `<span class="xnote"> · ${left(n).join(', ')} on wider screens</span>` : ''}</div>${tableHTML(DATA[n].cols, DATA[n].rows, keep(n))}`).join('')}</div></details>`;
+    return `<details class="card tables${open ? ' side' : ''}${ui.allCols ? ' allcols' : ''}"${open ? ' open' : ''}><summary><span class="sumrow"><span>Show tables</span>${IC.chev}</span><span class="colsum">${names.map(n => `${n}: ${DATA[n].cols.join(', ')}`).join('<br>')}</span></summary><div class="tw">${names.map(n => `<div class="tcap">${n}${left(n).length ? ` <button type="button" class="xnote xall" data-act="allCols" aria-pressed="${!!ui.allCols}">${ui.allCols ? 'Fit to screen' : `Show all columns (${left(n).join(', ')})`}</button>` : ''}</div>${tableHTML(DATA[n].cols, DATA[n].rows, keep(n))}`).join('')}</div></details>`;
   }
   const palBtn = () => `<button class="xbtn" data-act="palette" aria-label="Colors" aria-expanded="${ui.paletteOpen}" aria-controls="palette">${IC.palette}</button>`;
   const backTop = t => `<button class="pill" data-act="back" aria-label="Back">${IC.back}Back</button><div class="ttl">${esc(t)}</div>${palBtn()}`;
@@ -1793,6 +1795,7 @@ html:has(body[data-screen="question"]){scroll-padding-top:72px}
       case 'toggleAll': { ui.allOpen = !ui.allOpen; $('allList').hidden = !ui.allOpen; el.setAttribute('aria-expanded', String(ui.allOpen)); break; }
       case 'toggleMore': { ui.moreOpen = !ui.moreOpen; $('moreList').hidden = !ui.moreOpen; el.setAttribute('aria-expanded', String(ui.moreOpen)); break; }
       case 'toggleAbout': { ui.aboutOpen = !ui.aboutOpen; $('aboutBody').hidden = !ui.aboutOpen; el.setAttribute('aria-expanded', String(ui.aboutOpen)); break; }
+      case 'allCols': { ui.allCols = !ui.allCols; render(); focusSel('[data-act="allCols"]'); say(ui.allCols ? 'All columns shown' : 'Table fits the screen'); break; }
       case 'palette': { ui.paletteOpen = !ui.paletteOpen; $('palette').hidden = !ui.paletteOpen; el.setAttribute('aria-expanded', String(ui.paletteOpen)); if (ui.paletteOpen) focusSel(`[data-f="${theme.flavor}"]`); break; }
       case 'flavor': theme.flavor = el.dataset.f; saveTheme(); applyLook(); render(); focusSel(`[data-f="${theme.flavor}"]`); say(flavor().name); break;
       case 'lights': theme.mode = theme.mode === 'dark' ? 'light' : 'dark'; theme.saved = true; saveTheme(); applyLook(); render(); focusSel('[data-act="lights"]'); say(theme.mode === 'dark' ? 'Dark mode on' : 'Dark mode off'); break;

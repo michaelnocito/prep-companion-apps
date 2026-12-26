@@ -25,7 +25,7 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
   Changelog (newest first)
-  1.24.0 2026-12-25  On phones and small screens the answer shows above the Check bar when a lesson opens: after the first lesson
+  1.24.0 2026-12-26  On phones and small screens the answer shows above the Check bar when a lesson opens: after the first lesson
                      "How it works" starts as one line you can open, and tables are tighter. A text box you tap moves clear of
                      the bar. A wrong answer no longer flashes a sideways scrollbar. The two tiles under "Go further" fill their
                      row. Saved progress is unchanged.
@@ -660,6 +660,8 @@ table.sheet{border-collapse:separate;border-spacing:0}
 }
 @media (max-width:560px){
   .sheet .xh{display:none}
+  .tables.allcols .sheet .xh{display:table-cell}
+  button.xall{display:inline-flex;align-items:center;min-height:32px;margin:0 0 4px;padding:0 10px;border:0;border-radius:999px;background:var(--chipbg);color:var(--tdeep);font-size:13px;cursor:pointer}
   .xnote{display:inline}
   div.xnote{display:block}
 }
@@ -1262,7 +1264,7 @@ html:has(body[data-screen="question"]){scroll-padding-top:72px}
   /* On a small screen an open table leaves out Rep and Close Date, so it fits without scrolling sideways. */
   const PHONE_OFF = ['rep', 'month'];
   const dataTable = fit => `<table class="sheet" aria-label="leads"><thead><tr>${DCOLS.map(c => `<th class="${isDim(c) ? 'dim' : 'meas'}${fit && PHONE_OFF.includes(c) ? ' xh' : ''}">${esc(fieldName(c))}</th>`).join('')}</tr></thead><tbody>${DATA.map(r => `<tr>${DCOLS.map(c => `<td${fit && PHONE_OFF.includes(c) ? ' class="xh"' : ''}>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const tableCard = open => `<details class="card tables${open ? ' side' : ''}"${open ? ' open' : ''}><summary><span class="sumrow"><span>Show data${open ? `<span class="xnote"> · ${PHONE_OFF.map(fieldName).join(', ')} on wider screens</span>` : ''}</span>${IC.chev}</span><span class="colsum">leads · ${DATA.length} rows: ${DCOLS.map(fieldName).join(', ')}</span></summary><div class="tw">${dataTable(open)}</div></details>`;
+  const tableCard = open => `<details class="card tables${open ? ' side' : ''}${ui.allCols ? ' allcols' : ''}"${open ? ' open' : ''}><summary><span class="sumrow"><span>Show data</span>${IC.chev}</span><span class="colsum">leads · ${DATA.length} rows: ${DCOLS.map(fieldName).join(', ')}</span></summary><div class="tw">${open ? `<button type="button" class="xnote xall" data-act="allCols" aria-pressed="${!!ui.allCols}">${ui.allCols ? 'Fit to screen' : `Show all columns (${PHONE_OFF.map(fieldName).join(', ')})`}</button>` : ''}${dataTable(open)}</div></details>`;
   /* Worked example with a different rule; its result comes from the same parser. */
   function exampleHTML(text) {
     const run = CALC.parse(text), vals = DATA.map(r => run(r));
@@ -1922,6 +1924,7 @@ html:has(body[data-screen="question"]){scroll-padding-top:72px}
       case 'toggleAll': { ui.allOpen = !ui.allOpen; $('allList').hidden = !ui.allOpen; el.setAttribute('aria-expanded', String(ui.allOpen)); break; }
       case 'toggleMore': { ui.moreOpen = !ui.moreOpen; $('moreList').hidden = !ui.moreOpen; el.setAttribute('aria-expanded', String(ui.moreOpen)); break; }
       case 'toggleAbout': { ui.aboutOpen = !ui.aboutOpen; $('aboutBody').hidden = !ui.aboutOpen; el.setAttribute('aria-expanded', String(ui.aboutOpen)); break; }
+      case 'allCols': { ui.allCols = !ui.allCols; render(); focusSel('[data-act="allCols"]'); say(ui.allCols ? 'All columns shown' : 'Table fits the screen'); break; }
       case 'palette': { ui.paletteOpen = !ui.paletteOpen; $('palette').hidden = !ui.paletteOpen; el.setAttribute('aria-expanded', String(ui.paletteOpen)); if (ui.paletteOpen) focusSel(`[data-f="${theme.flavor}"]`); break; }
       case 'flavor': theme.flavor = el.dataset.f; saveTheme(); applyLook(); render(); focusSel(`[data-f="${theme.flavor}"]`); say(flavor().name); break;
       case 'lights': theme.mode = theme.mode === 'dark' ? 'light' : 'dark'; theme.saved = true; saveTheme(); applyLook(); render(); focusSel('[data-act="lights"]'); say(theme.mode === 'dark' ? 'Dark mode on' : 'Dark mode off'); break;
