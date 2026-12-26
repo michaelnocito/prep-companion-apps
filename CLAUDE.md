@@ -47,6 +47,11 @@ repos pointing here — don't push game changes there.
   have no separate intro screen: `teachHTML()` puts "How it works" (the story
   line and the tip) above the question, with the worked example folded under
   "Show an example".
+- **The answer shows on arrival (2026-12-25).** Under 1024px wide, "How it works"
+  starts as one line after the first lesson on every write or build question
+  (`teachShut()`), and the answer sits above the Check bar at 500x900. `clearBar()`
+  keeps a focused text box off the bar. Task text must fit Blocks, Fill and Type:
+  "Write a formula", never "Type a formula".
 - **No made-up percentages.** Progress shows lessons done and first-try answers only.
 - **Wording rules:** glossary button is "Explain it to me" (never
   "Learn this first"; no emoji in buttons from SQL v1.5.0 on). Don't use the phrase "plain English" in UI copy
@@ -90,12 +95,12 @@ descriptive sentences.
 
 ## No prices, ever (Michael, 2026-11-30)
 
-Every guide, kit, book, app and page is free. Never show a price, cost,
+Never show a price, the word "free", a cost,
 "$0 minimum", "pay what you want", "paid version", Buy Me a Coffee or any
 other money wording for Michael's own products. This was removed on
 2026-11-20 and came back through old copy on rebuilt pages, so:
 
-- Gumroad book links say "Download the free guide here" with no amount.
+- Gumroad links name the product ("Get the SQL book on Gumroad"), with no amount.
 - When you copy or rebuild a page, check its footer and book pointer for
   old price text before you commit.
 - Run `node tools/check-no-prices.js` before every commit. CI runs it too
