@@ -100,8 +100,9 @@
     gtag('js', new Date());
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
-    gtag('config', 'G-6C09BL3WH1');
+    gtag('config', 'G-6C09BL3WH1', { send_page_view: false });
   </script>
+  <script defer src="/assets/ga-guard_v01.js"></script>
   <title>SQL Sprint: SQL Practice Game, One Small Task at a Time</title>
   <link rel="canonical" href="https://michaelnocito.github.io/prep-companion-apps/sql/">
   <meta name="description" content="A SQL practice game in 14 bite-size lessons. Write real queries from SELECT to GROUP BY against an in-browser SQLite database, graded on the result you get back. Part 2 of the Sprint games.">

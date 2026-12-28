@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [3.5.1] - 2026-12-28 - Visitor counts skip bots
+- All four pages load the bot guard the main site uses, so a visit counts once a person scrolls, taps, types or stays three seconds.
+- Saved progress, keys and lessons are unchanged.
+
 ## [3.5.0] - 2026-12-26 - Answers first on a phone
 - SQL Sprint 1.25.0, Excel Sprint 1.27.0, Tableau Sprint 1.24.0: on a phone the answer shows above the Check bar when a lesson opens. After the first lesson, "How it works" starts as one line you can open on questions where you write or build. A tapped text box moves clear of the bar.
 - SQL and Tableau: when a table leaves out columns on a phone, "Show all columns" brings the whole table back in one tap.
