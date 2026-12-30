@@ -3,7 +3,7 @@
 <!--
   File: sql/index.html  (local copy: 2026_sql-sprint_v08.html)
   App: SQL Sprint (Part 2 of the Sprint games)
-  Version: 1.25.0
+  Version: 1.25.1
   Art: Fluent Emoji 3D by Microsoft, used under the MIT License:
   Copyright (c) Microsoft Corporation.
 
@@ -25,6 +25,7 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
   Changelog (newest first)
+  1.25.1 2026-12-29  Fill: a right answer counts when the =, a parenthesis or the words beside the gap are typed too.
   1.25.0 2026-12-26  On phones and small screens the answer shows above the Check bar when a lesson opens: after the first lesson
                      "How it works" starts as one line you can open (also on the two-table lesson), and tables are tighter. A
                      text box you tap moves clear of the bar. A wrong answer no longer flashes a sideways scrollbar. Saved
@@ -705,7 +706,7 @@ html:has(body[data-screen="question"]){scroll-padding-top:72px}
   <main id="screen" tabindex="-1"><noscript><p>This game needs JavaScript turned on.</p></noscript></main>
   <div class="dock" id="dock"></div>
 </div>
-<script>window.SITE_NAV = {crumb:['All sprints','https://michaelnocito.github.io/prep-companion-apps/','SQL Sprint'],links:[['All sprints','https://michaelnocito.github.io/prep-companion-apps/']],ver:'1.25.0'};</script>
+<script>window.SITE_NAV = {crumb:['All sprints','https://michaelnocito.github.io/prep-companion-apps/','SQL Sprint'],links:[['All sprints','https://michaelnocito.github.io/prep-companion-apps/']],ver:'1.25.1'};</script>
 <script>
 /* site-standards v01 (2026-11-30): breadcrumb, site footer with Privacy choices, dock height for scroll padding.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], ver:'x'} before this runs. */
@@ -758,7 +759,7 @@ html:has(body[data-screen="question"]){scroll-padding-top:72px}
 <script>
 (() => {
   'use strict';
-  const VERSION = '1.25.0';
+  const VERSION = '1.25.1';
   const KEY = 'sqlSprint.v1';
   const THEME_KEY = 'candy.theme.v1';
   const OLD_THEME_KEY = 'sqlSprint.theme.v1';
@@ -1439,10 +1440,21 @@ html:has(body[data-screen="question"]){scroll-padding-top:72px}
     }
     return sw + area;
   }
+  /* a right word stays right when the text printed beside the gap (the =, a parenthesis) or the whole answer is typed too */
+  function fillText(l, k) {
+    const v = (ui.fillv[(k - 1) / 2] || '').trim(), same = x => x.replace(/\s/g, ' ').toLowerCase();
+    const a = same(l.fillParts[k - 1] || ''), b = same(l.fillParts[k + 1] || '');
+    let t = v, n = Math.min(a.length, t.length);
+    while (n > 0 && !a.endsWith(same(t.slice(0, n)))) n--;
+    t = t.slice(n); n = Math.min(b.length, t.length);
+    while (n > 0 && !b.startsWith(same(t.slice(t.length - n)))) n--;
+    t = t.slice(0, t.length - n).trim();
+    return same(t) === same(l.fillParts[k].trim()) ? t : v;
+  }
   function builtQuery(l) {
     if (l.mode !== 'sql') return (($('q') || {}).value || '').trim();
     if (ans.mode === 'blocks') return ui.blk.map(k => l.tiles[k]).join(' ');
-    if (ans.mode === 'fill') return l.fillParts.map((t, k) => k % 2 ? (ui.fillv[(k - 1) / 2] || '').trim() : t).join('').trim();
+    if (ans.mode === 'fill') return l.fillParts.map((t, k) => k % 2 ? fillText(l, k) : t).join('').trim();
     return (($('q') || {}).value || '').trim();
   }
   function focusAnswer() {

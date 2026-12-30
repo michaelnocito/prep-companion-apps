@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [3.5.2] - 2026-12-29 - Fill accepts a repeated =
+- Excel Sprint 1.27.1, SQL Sprint 1.25.1, Tableau Sprint 1.24.1: in Fill, a right answer counts when the `=`, a parenthesis or the words beside the gap are typed too, or when the whole answer is typed in.
+- Saved progress, keys and lessons are unchanged.
+
 ## [3.5.1] - 2026-12-28 - Visitor counts skip bots
 - All four pages load the bot guard the main site uses, so a visit counts once a person scrolls, taps, types or stays three seconds.
 - Saved progress, keys and lessons are unchanged.
