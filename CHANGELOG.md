@@ -6,6 +6,10 @@ restructures or breaking changes.
 
 ---
 
+## [3.5.3] - 2027-01-01 - The Tableau Kit is linked
+- The Tableau Kit is back in Skill by Skill, so the Sprint home page and the links in all three Sprints now list it beside the Excel and SQL kits.
+- Saved progress, keys and lessons are unchanged.
+
 ## [3.5.2] - 2026-12-29 - Fill accepts a repeated =
 - Excel Sprint 1.27.1, SQL Sprint 1.25.1, Tableau Sprint 1.24.1: in Fill, a right answer counts when the `=`, a parenthesis or the words beside the gap are typed too, or when the whole answer is typed in.
 - Saved progress, keys and lessons are unchanged.
