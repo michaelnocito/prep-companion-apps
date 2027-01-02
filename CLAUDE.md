@@ -10,7 +10,7 @@ Browser games for Excel, SQL and Tableau practice, live at
 **https://michaelnocito.github.io/prep-companion-apps/** (GitHub Pages, static,
 built from `main`). Companion games to the Analyst Prep Kit
 (`github.com/michaelnocito/analyst-prep-kit`) — the Excel and
-SQL sprints each mirror one kit; the Tableau kit is retired, so that sprint points at a guide.
+SQL sprints each mirror one kit; the Tableau sprint points at the Tableau dashboard guide, and the Tableau kit came back on 2027-01-01.
 
 Local repo: `C:\Users\Mike\Projects\prep-companion-apps`
 `ROADMAP.md` = what's next · `CHANGELOG.md` = what shipped.
